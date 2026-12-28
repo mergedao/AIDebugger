@@ -62,12 +62,12 @@ curl -s http://127.0.0.1:47920/health
 ```
 
 You should see `"ok": true`, `"running": true`, and counters. You can also check
-**Settings → AI Agent · MCP 服务**.
+the **Settings & MCP** panel in the bottom-left dock.
 
 ### The port 47920 is already in use
 
-Change the port in **Settings → AI Agent · MCP 服务** (e.g. `47921`) and click
-**应用 / Apply**, then update your agent's URL to match. Or quit the other process
+Change the port in **Settings & MCP** (e.g. `47921`) and click **Apply**, then
+update your agent's URL to match. Or quit the other process
 using the port: `lsof -nP -iTCP:47920 -sTCP:LISTEN`.
 
 ### My MCP client connects but sees no tools

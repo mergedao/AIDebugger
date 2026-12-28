@@ -18,7 +18,7 @@ zero-dependency — it is built into the desktop app.
 | **stdio bridge** | `node /Applications/AIDebugger.app/Contents/Resources/mcp-stdio-bridge.mjs` | stdio-only clients (Claude Desktop, etc.) |
 | **Health / status** | `GET http://127.0.0.1:47920/health` | Monitoring, scripts |
 
-The port can be changed in **Settings → AI Agent · MCP 服务** (valid range 1024–65535).
+The port can be changed in **Settings & MCP** (bottom-left dock, or `⌘,`; valid range 1024–65535).
 The server only binds to `127.0.0.1`.
 
 ## Connect a client

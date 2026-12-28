@@ -14,11 +14,12 @@ together. (The project is binary-only; this is a conceptual overview, not source
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │                         AIDebugger (macOS, Electron)                         │
 │                                                                              │
-│  ┌────────────────────────┐   ┌────────────────────────────────────────────┐  │
-│  │  Embedded MCP Server   │◄──┤  Desktop UI (DevTools-powered workbench)   │  │
-│  │  127.0.0.1:47920       │   │  Elements · Console · Network · Sources    │  │
-│  │  22 tools / 3 prompts  │   │  Settings → AI Agent · MCP 服务            │  │
-│  │  6 resources           │   └────────────────────────────────────────────┘  │
+│  ┌────────────────────────┐   ┌────────────────────────────────────────────┐
+│  │  Embedded MCP Server   │◄──┤  Desktop UI (DevTools-powered workbench)   │
+│  │  127.0.0.1:47920       │   │  Elements · Console · Network · Sources    │
+│  │  22 tools / 3 prompts  │   │  Home · bottom-left dock: theme / guide /  │
+│  │  6 resources           │   │  diagnostics / Settings & MCP (UI layer)   │
+│  │                        │   └────────────────────────────────────────────┘
 │  └───────────┬────────────┘                                                  │
 │              │ CDP commands / events (multiplexed with the UI session)       │
 │              ▼                                                               │
@@ -50,9 +51,9 @@ same way on iOS, Android, and desktop targets.
 ### 2. Desktop workbench
 
 A full DevTools-based UI for humans: browse targets, inspect the DOM, watch console
-and network traffic, and step through the same session your agent sees. The settings
-panel (**AI Agent · MCP 服务**) controls the embedded server: on/off, port, ready-to-copy
-agent JSON, live counters, and buffer clearing.
+and network traffic, and step through the same session your agent sees. The **Settings &
+MCP** panel (bottom-left dock) controls the embedded server: on/off, port, ready-to-copy
+agent JSON, a copyable Skill document, live counters, and buffer clearing.
 
 ### 3. Embedded MCP server
 

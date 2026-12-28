@@ -19,8 +19,17 @@ First public release. 🎉
   Network, Sources, Application, React DevTools, and more.
 - Live device screenshots, interactive DOM snapshots, and human-like touch, mouse,
   and keyboard input.
-- New AIDebugger visual identity: violet→cyan theme, custom app icon (PNG / ICNS /
-  ICO / SVG), and refreshed settings, onboarding, and mobile setup guide.
+- New AIDebugger visual identity: custom app icon (PNG / ICNS / ICO / SVG) and the
+  **Arctic Cyan** theme (light / dark / follow system).
+- Redesigned interface: a compact, centered home with the MCP dashboard and device
+  status; **主题与语言 / Theme & language**, **配置引导 / Setup guide**,
+  **设备诊断 / Diagnostics** and **设置与 MCP / Settings & MCP** moved to a
+  bottom-left dock and shown inline instead of large pop-ups.
+- Instant in-app language switch: **简体中文 ↔ English** for menus, panels and hints,
+  remembered across launches.
+- Fixed the bug where opening Settings / Setup / Diagnostics once could lock the
+  window into that view: panel visibility is no longer persisted in `config.json`,
+  legacy flags are normalised on launch, and every panel has a back button.
 - Bundle signed with the **Merge** code-signing identity (`CN=Merge, O=Merge`).
 
 ### Embedded MCP server
@@ -37,8 +46,9 @@ First public release. 🎉
 - **Transports**: Streamable HTTP (`POST/GET/DELETE /mcp`), legacy HTTP + SSE
   (`GET /sse` + `POST /messages`), health endpoint (`GET /health`), and a
   zero-dependency stdio bridge for stdio-only clients.
-- Settings panel (**AI Agent · MCP 服务**) to start/stop the server, change the local
-  port (default `47920`), copy agent configuration JSON, and clear capture buffers.
+- **Settings & MCP** panel to start/stop the server, change the local port (default
+  `47920`), copy agent configuration JSON or a ready-made Skill document, toggle
+  desktop Safari adapters, edit advanced config, and clear capture buffers.
   Server is enabled by default on `127.0.0.1`.
 
 ### Documentation

@@ -42,6 +42,9 @@ WebView on the actual phone**. AIDebugger fixes that.
   Console, Network, Sources, Application, React DevTools, and more.
 - 📱 **iOS + Android + H5.** Native discovery over usbmuxd and ADB, plus desktop
   Safari WebDriver and Chrome remote targets.
+- 🎨 **Designed to feel native.** Arctic Cyan theme (light / dark / follow system),
+  instant 简体中文 ↔ English switching, a compact centered home, and a bottom-left
+  dock for theme & language, setup guide, diagnostics, and settings.
 - 🔒 **Local by default.** Binds to `127.0.0.1`, no telemetry, no account, works offline.
 
 ---
@@ -49,11 +52,17 @@ WebView on the actual phone**. AIDebugger fixes that.
 ## 📸 Screenshots
 
 <p align="center">
-  <img src="assets/screenshots/welcome-dark.png" width="49%" alt="AIDebugger welcome screen with connected device" />
-  <img src="assets/screenshots/mcp-settings-dark.png" width="49%" alt="AI Agent · MCP 服务 settings panel with Streamable HTTP config" />
+  <img src="assets/screenshots/home-dark.png" width="49%" alt="AIDebugger home (dark): compact centered MCP dashboard with device status" />
+  <img src="assets/screenshots/home-light.png" width="49%" alt="AIDebugger home in the light theme" />
+</p>
+<p align="center">
+  <img src="assets/screenshots/appearance-dark.png" width="24%" alt="Theme and language panel" />
+  <img src="assets/screenshots/guide-dark.png" width="24%" alt="Device setup guide" />
+  <img src="assets/screenshots/diagnostics-dark.png" width="24%" alt="Device diagnostics" />
+  <img src="assets/screenshots/settings-dark.png" width="24%" alt="Settings: MCP server, Safari adapters, advanced config" />
 </p>
 
-<p align="center"><sub>Left: device discovery and onboarding — Right: the embedded MCP service panel (Settings → AI Agent · MCP 服务)</sub></p>
+<p align="center"><sub>Home in dark / light · Theme &amp; language · Setup guide · Diagnostics · Settings &amp; MCP — the four panels live in the bottom-left dock</sub></p>
 
 ---
 
@@ -128,8 +137,9 @@ url = "http://127.0.0.1:47920/mcp"
 }
 ```
 
-In the app, **Settings (`⌘,`) → AI Agent · MCP 服务** shows the live status, lets you
-change the port (default `47920`), and has a one-click **copy agent JSON** button.
+In the app, open the gear at the bottom of the sidebar (or press `⌘,`) for the
+**Settings & MCP** panel: live server status, port (default `47920`), one-click
+**copy agent JSON**, desktop Safari adapters, and advanced config.
 
 Then just ask your agent:
 
@@ -246,7 +256,7 @@ and release binaries only. See [LICENSE](LICENSE) and [SECURITY.md](SECURITY.md)
 | "App is damaged / cannot be opened" | Right-click → Open, or `xattr -cr /Applications/AIDebugger.app` |
 | No debuggable apps on Android | Check `adb devices`, accept the RSA prompt, bring the WebView to foreground |
 | iPhone not listed | Trust the Mac, enable Web Inspector, restart the app |
-| Port 47920 in use | Change the port in Settings → AI Agent · MCP 服务 |
+| Port 47920 in use | Change the port in **Settings & MCP** (bottom-left dock, or `⌘,`) |
 | Client sees no tools | Confirm `http://127.0.0.1:47920/mcp` (or `/sse`), restart the client |
 
 More → **[docs/FAQ.md](docs/FAQ.md)**

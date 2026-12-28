@@ -32,6 +32,7 @@
 - 👆 **真实交互。** 触摸点击、兼容 React/Vue 受控输入框的文本输入、按键、滑动、长按、导航与智能等待——全部通过 Chrome DevTools Protocol 下发到真机。
 - 🧰 **同时也是严肃的人类工作台。** 基于完整 DevTools 的图形界面：Elements、Console、Network、Sources、Application、React DevTools 一应俱全。
 - 📱 **iOS + Android + H5。** 通过 usbmuxd / ADB 原生发现设备，并支持桌面 Safari WebDriver 与 Chrome 远程调试目标。
+- 🎨 **原生质感的设计。** Arctic Cyan 主题（浅色 / 深色 / 跟随系统），应用内 简体中文 ↔ English 即时切换，紧凑居中的首页，以及左下角停靠栏里常驻的主题与语言、配置引导、设备诊断、设置四个入口。
 - 🔒 **本地优先。** 仅监听 `127.0.0.1`，无遥测、无账号、离线可用。
 
 ---
@@ -39,11 +40,17 @@
 ## 📸 界面截图
 
 <p align="center">
-  <img src="assets/screenshots/welcome-dark.png" width="49%" alt="AIDebugger 欢迎页与已连接设备" />
-  <img src="assets/screenshots/mcp-settings-dark.png" width="49%" alt="AI Agent · MCP 服务设置面板与 Streamable HTTP 配置" />
+  <img src="assets/screenshots/home-zh-dark.png" width="49%" alt="AIDebugger 首页（深色）：紧凑居中的 MCP 面板与设备状态" />
+  <img src="assets/screenshots/home-light.png" width="49%" alt="AIDebugger 首页（浅色主题）" />
+</p>
+<p align="center">
+  <img src="assets/screenshots/appearance-dark.png" width="24%" alt="主题与语言面板" />
+  <img src="assets/screenshots/guide-dark.png" width="24%" alt="手机配置引导" />
+  <img src="assets/screenshots/diagnostics-dark.png" width="24%" alt="设备诊断" />
+  <img src="assets/screenshots/settings-dark.png" width="24%" alt="设置：MCP 服务、Safari 适配器与高级配置" />
 </p>
 
-<p align="center"><sub>左：设备发现与引导页 —— 右：内置 MCP 服务面板（设置 → AI Agent · MCP 服务）</sub></p>
+<p align="center"><sub>首页（深色 / 浅色）· 主题与语言 · 配置引导 · 设备诊断 · 设置与 MCP —— 四个面板都在左下角停靠栏</sub></p>
 
 ---
 
@@ -114,7 +121,7 @@ url = "http://127.0.0.1:47920/mcp"
 }
 ```
 
-在应用内打开 **设置（`⌘,`）→ AI Agent · MCP 服务**，可以查看运行状态、修改端口（默认 `47920`），并一键**复制 Agent 接入配置**。
+在应用内点击侧边栏底部的齿轮（或按 `⌘,`）打开 **设置与 MCP** 面板：查看运行状态、修改端口（默认 `47920`）、一键**复制 Agent 接入配置**，以及桌面 Safari 适配器与高级配置。
 
 然后直接对 Agent 说：
 
@@ -224,7 +231,7 @@ AIDebugger 是**闭源商业软件**，本仓库仅托管文档与发布二进�
 | 提示「应用已损坏 / 无法打开」 | 右键 → 打开，或执行 `xattr -cr /Applications/AIDebugger.app` |
 | Android 没有可调试应用 | 检查 `adb devices`、确认已同意 RSA 授权、将 WebView 切到前台 |
 | iPhone 未出现 | 信任此电脑、开启 Web 检查器、重启目标应用 |
-| 端口 47920 被占用 | 在 设置 → AI Agent · MCP 服务 中修改端口 |
+| 端口 47920 被占用 | 在 **设置与 MCP**（左下角停靠栏，或 `⌘,`）中修改端口 |
 | 客户端看不到工具 | 确认地址为 `http://127.0.0.1:47920/mcp`（或 `/sse`），重启客户端 |
 
 更多 → **[docs/FAQ.md](docs/FAQ.md)**

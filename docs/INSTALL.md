@@ -59,18 +59,20 @@ codesign --verify --deep --strict /Applications/AIDebugger.app && echo "OK"
 - **iOS:** plug in via USB, unlock, tap *Trust*. Enable
   *Settings → Safari → Advanced → Web Inspector*.
 - **Desktop browsers:** enable Safari WebDriver / Chrome remote debugging in
-  **Settings → 桌面 Safari** and add network targets such as `localhost:9222` if needed.
+  **Settings & MCP** (bottom-left dock, or `⌘,`) → **Desktop Safari**, and add
+  network targets such as `localhost:9222` if needed.
 
 Open your app's WebView / H5 page on the phone. AIDebugger's sidebar will list the
 device and its debuggable apps and pages. Click a page to start inspecting.
 
 ## 5. Turn on the MCP server (on by default)
 
-Open **Settings** (`⌘,`) → **AI Agent · MCP 服务**. You should see:
+Open **Settings & MCP** from the bottom-left dock (or press `⌘,`). You should see:
 
-- Status **运行中 / Running**
-- Local port `47920` (change it if needed and press **应用**)
-- Ready-to-copy agent JSON for **Streamable HTTP** or **SSE**
+- Status **Running**
+- Local port `47920` (change it if needed and press **Apply**)
+- Ready-to-copy agent JSON for **Streamable HTTP**, **SSE**, Claude Code or Codex
+- **Copy Skill** — a ready-to-paste Skill description of all MCP tools for your agent
 
 Confirm from the terminal:
 

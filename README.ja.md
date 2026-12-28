@@ -32,6 +32,7 @@ iOS / Android / H5 ページのための AI ネイティブなデバッグワー
 - 👆 **本物の操作。** タッチタップ、React / Vue の制御コンポーネント対応の入力、キー操作、スワイプ、長押し、ナビゲーション、スマート待機——すべて Chrome DevTools Protocol 経由で実機に配送。
 - 🧰 **人間のための本格ワークベンチ。** Elements・Console・Network・Sources・Application・React DevTools を備えた DevTools ベースの UI。
 - 📱 **iOS + Android + H5。** usbmuxd / ADB によるネイティブ検出に加え、デスクトップ Safari WebDriver と Chrome リモートターゲットに対応。
+- 🎨 **ネイティブな質感のデザイン。** Arctic Cyan テーマ（ライト / ダーク / システム追従）、アプリ内で 简体中文 ↔ English を即時切替、コンパクトで中央揃えのホーム、そして左下ドックにテーマと言語・セットアップガイド・デバイス診断・設定の 4 つの入口を常設。
 - 🔒 **ローカルファースト。** `127.0.0.1` のみにバインド、テレメトリなし、アカウント不要、オフライン動作。
 
 ---
@@ -39,11 +40,17 @@ iOS / Android / H5 ページのための AI ネイティブなデバッグワー
 ## 📸 スクリーンショット
 
 <p align="center">
-  <img src="assets/screenshots/welcome-dark.png" width="49%" alt="AIDebugger ウェルカム画面と接続デバイス" />
-  <img src="assets/screenshots/mcp-settings-dark.png" width="49%" alt="AI Agent · MCP サービス設定パネルと Streamable HTTP 設定" />
+  <img src="assets/screenshots/home-dark.png" width="49%" alt="AIDebugger ホーム（ダーク）：コンパクトで中央揃えの MCP ダッシュボードとデバイス状態" />
+  <img src="assets/screenshots/home-light.png" width="49%" alt="ライトテーマの AIDebugger ホーム" />
+</p>
+<p align="center">
+  <img src="assets/screenshots/appearance-dark.png" width="24%" alt="テーマと言語パネル" />
+  <img src="assets/screenshots/guide-dark.png" width="24%" alt="デバイスセットアップガイド" />
+  <img src="assets/screenshots/diagnostics-dark.png" width="24%" alt="デバイス診断" />
+  <img src="assets/screenshots/settings-dark.png" width="24%" alt="設定：MCP サーバー、Safari アダプター、詳細設定" />
 </p>
 
-<p align="center"><sub>左：デバイス検出とオンボーディング —— 右：内蔵 MCP サービスのパネル（設定 → AI Agent · MCP サービス）</sub></p>
+<p align="center"><sub>ホーム（ダーク / ライト）· テーマと言語 · セットアップガイド · デバイス診断 · 設定 &amp; MCP —— 4 つのパネルは左下のドックに</sub></p>
 
 ---
 
@@ -114,7 +121,7 @@ url = "http://127.0.0.1:47920/mcp"
 }
 ```
 
-アプリ内の **設定（`⌘,`）→ AI Agent · MCP サービス** で稼働状態の確認、ポート変更（既定 `47920`）、**エージェント設定 JSON のワンクリックコピー**ができます。
+アプリ内のサイドバー左下の歯車（または `⌘,`）から **設定 & MCP** パネルを開き、稼働状態の確認、ポート変更（既定 `47920`）、**エージェント設定 JSON のワンクリックコピー**、デスクトップ Safari アダプターと詳細設定が行えます。
 
 あとはエージェントにこう伝えるだけ：
 
@@ -224,7 +231,7 @@ AIDebugger は**プロプライエタリ（クローズドソース）**ソフ�
 | 「アプリが壊れているため開けません」 | 右クリック → 開く、または `xattr -cr /Applications/AIDebugger.app` |
 | Android にデバッグ可能なアプリがない | `adb devices` を確認、RSA 許可を承認、WebView を前面へ |
 | iPhone が表示されない | このコンピュータを信頼、Web インスペクタを有効化、アプリを再起動 |
-| ポート 47920 が使用中 | 設定 → AI Agent · MCP サービス でポートを変更 |
+| ポート 47920 が使用中 | **設定 & MCP**（左下ドック、または `⌘,`）でポートを変更 |
 | クライアントにツールが表示されない | `http://127.0.0.1:47920/mcp`（または `/sse`）を確認し、クライアントを再起動 |
 
 その他 → **[docs/FAQ.md](docs/FAQ.md)**
