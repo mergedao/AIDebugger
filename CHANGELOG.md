@@ -20,7 +20,8 @@ First public release. 🎉
 - Live device screenshots, interactive DOM snapshots, and human-like touch, mouse,
   and keyboard input.
 - New AIDebugger visual identity: custom app icon (PNG / ICNS / ICO / SVG) and the
-  **Arctic Cyan** theme (light / dark / follow system).
+  **Cyan** theme (light / dark / follow system) on the same warm-neutral surface
+  palette as the internal build, with a cyan accent.
 - Redesigned interface: a compact, centered home with the MCP dashboard and device
   status; **主题与语言 / Theme & language**, **配置引导 / Setup guide**,
   **设备诊断 / Diagnostics** and **设置与 MCP / Settings & MCP** moved to a
@@ -29,7 +30,9 @@ First public release. 🎉
   remembered across launches.
 - Fixed the bug where opening Settings / Setup / Diagnostics once could lock the
   window into that view: panel visibility is no longer persisted in `config.json`,
-  legacy flags are normalised on launch, and every panel has a back button.
+  legacy flags are normalised on launch, every panel has a back button, and an open
+  panel stays put while the device list refreshes (it only dismisses when you pick
+  a page in the sidebar).
 - Bundle signed with the **Merge** code-signing identity (`CN=Merge, O=Merge`).
 
 ### Embedded MCP server

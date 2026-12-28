@@ -32,7 +32,7 @@
 - 👆 **真实交互。** 触摸点击、兼容 React/Vue 受控输入框的文本输入、按键、滑动、长按、导航与智能等待——全部通过 Chrome DevTools Protocol 下发到真机。
 - 🧰 **同时也是严肃的人类工作台。** 基于完整 DevTools 的图形界面：Elements、Console、Network、Sources、Application、React DevTools 一应俱全。
 - 📱 **iOS + Android + H5。** 通过 usbmuxd / ADB 原生发现设备，并支持桌面 Safari WebDriver 与 Chrome 远程调试目标。
-- 🎨 **原生质感的设计。** Arctic Cyan 主题（浅色 / 深色 / 跟随系统），应用内 简体中文 ↔ English 即时切换，紧凑居中的首页，以及左下角停靠栏里常驻的主题与语言、配置引导、设备诊断、设置四个入口。
+- 🎨 **原生质感的设计。** Cyan 主题（浅色 / 深色 / 跟随系统），应用内 简体中文 ↔ English 即时切换，紧凑居中的首页，以及左下角停靠栏里常驻的主题与语言、配置引导、设备诊断、设置四个入口。
 - 🔒 **本地优先。** 仅监听 `127.0.0.1`，无遥测、无账号、离线可用。
 
 ---

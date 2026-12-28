@@ -42,7 +42,7 @@ WebView on the actual phone**. AIDebugger fixes that.
   Console, Network, Sources, Application, React DevTools, and more.
 - 📱 **iOS + Android + H5.** Native discovery over usbmuxd and ADB, plus desktop
   Safari WebDriver and Chrome remote targets.
-- 🎨 **Designed to feel native.** Arctic Cyan theme (light / dark / follow system),
+- 🎨 **Designed to feel native.** Cyan theme (light / dark / follow system),
   instant 简体中文 ↔ English switching, a compact centered home, and a bottom-left
   dock for theme & language, setup guide, diagnostics, and settings.
 - 🔒 **Local by default.** Binds to `127.0.0.1`, no telemetry, no account, works offline.
