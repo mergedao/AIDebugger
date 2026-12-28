@@ -1,0 +1,40 @@
+name: ✨ Feature request
+description: Suggest a new capability, MCP tool, prompt, or workflow
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the real workflow with your AI agent — not just the tool name.
+      placeholder: "I want my agent to verify a payment flow across two tabs ..."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: New tool? New prompt? New client integration? UI change?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives / workarounds you tried
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - MCP server (tools / prompts / resources)
+        - Desktop UI / DevTools
+        - Device support (iOS / Android / browsers)
+        - Docs / integrations
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and the docs
+          required: true

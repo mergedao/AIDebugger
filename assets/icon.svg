@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="AIDebugger icon">
+  <defs>
+    <linearGradient id="bg" x1="160" y1="110" x2="870" y2="930" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#221d55"/>
+      <stop offset="0.45" stop-color="#0c0e26"/>
+      <stop offset="1" stop-color="#04050c"/>
+    </linearGradient>
+    <radialGradient id="violetGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7c5cff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7c5cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyanGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="aGrad" x1="446" y1="286" x2="646" y2="676" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c4b5fd"/>
+      <stop offset="0.34" stop-color="#8b5cf6"/>
+      <stop offset="0.66" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="274" y1="300" x2="760" y2="740" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="0.5" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="180" y1="110" x2="620" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur22" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="blur8" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <!-- macOS squircle plate -->
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#sheen)"/>
+  <rect x="103" y="103" width="818" height="818" rx="183" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="3"/>
+
+  <!-- ambient glows -->
+  <circle cx="372" cy="318" r="230" fill="url(#violetGlow)"/>
+  <circle cx="690" cy="706" r="220" fill="url(#cyanGlow)"/>
+
+  <!-- debugger reticle ring -->
+  <circle cx="512" cy="512" r="236" fill="none" stroke="url(#ringGrad)" stroke-width="6" stroke-opacity="0.9"/>
+  <g stroke="url(#ringGrad)" stroke-width="7" stroke-linecap="round" stroke-opacity="0.85">
+    <line x1="512" y1="236" x2="512" y2="276"/>
+    <line x1="512" y1="748" x2="512" y2="788"/>
+    <line x1="236" y1="512" x2="276" y2="512"/>
+    <line x1="748" y1="512" x2="788" y2="512"/>
+    <line x1="318" y1="318" x2="346" y2="346"/>
+    <line x1="678" y1="678" x2="706" y2="706"/>
+    <line x1="706" y1="318" x2="678" y2="346"/>
+    <line x1="346" y1="678" x2="318" y2="706"/>
+  </g>
+  <g fill="#a5b4fc">
+    <circle cx="512" cy="236" r="7"/>
+    <circle cx="512" cy="788" r="7"/>
+    <circle cx="236" cy="512" r="7"/>
+    <circle cx="788" cy="512" r="7"/>
+    <circle cx="318" cy="318" r="6" fill="#8b5cf6"/>
+    <circle cx="706" cy="706" r="6" fill="#22d3ee"/>
+    <circle cx="706" cy="318" r="6" fill="#8b5cf6"/>
+    <circle cx="318" cy="678" r="6" fill="#22d3ee"/>
+  </g>
+
+  <!-- glowing A monogram -->
+  <g filter="url(#blur22)" opacity="0.55">
+    <path d="M512 300 L392 660 M512 300 L632 660 M420 548 H604" fill="none" stroke="#7c5cff" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g fill="none" stroke="url(#aGrad)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M512 300 L392 660" stroke-width="58"/>
+    <path d="M512 300 L632 660" stroke-width="58"/>
+    <path d="M418 548 H606" stroke-width="46"/>
+  </g>
+  <!-- glass highlight -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.30" stroke-linecap="round">
+    <path d="M506 322 L414 596" stroke-width="9"/>
+    <path d="M440 548 H580" stroke-width="6"/>
+  </g>
+  <circle cx="512" cy="300" r="14" fill="#ffffff"/>
+  <circle cx="512" cy="300" r="26" fill="#a5b4fc" opacity="0.35" filter="url(#blur8)"/>
+  <circle cx="392" cy="660" r="10" fill="#c4b5fd"/>
+  <circle cx="632" cy="660" r="10" fill="#67e8f9"/>
+
+  <!-- AI spark -->
+  <path d="M512 196 L521 246 L571 255 L521 264 L512 314 L503 264 L453 255 L503 246 Z" fill="#ffffff" opacity="0.95"/>
+  <path d="M512 196 L521 246 L571 255 L521 264 L512 314 L503 264 L453 255 L503 246 Z" fill="#c4b5fd" opacity="0.5" filter="url(#blur8)"/>
+</svg>

@@ -1,0 +1,65 @@
+AIDebugger Proprietary License
+Version 1.0 — Effective December 28, 2026
+
+Copyright (c) 2026 Merge. All rights reserved.
+
+This repository and the software distributed through it ("AIDebugger" or "the Software")
+are proprietary. The Software is licensed, not sold. No source code is provided or
+licensed under this document.
+
+1. LICENSE GRANT
+   Subject to your compliance with this License, Merge grants you a personal,
+   non-exclusive, non-transferable, revocable, royalty-free license to:
+   (a) download, install, and use the distributed binary builds of the Software on
+       macOS devices that you own or control, for your personal or internal business use;
+   (b) make copies of the binary builds for backup and archival purposes only.
+
+2. RESTRICTIONS
+   Except as expressly permitted by applicable law or by a separate written agreement
+   with Merge, you may NOT:
+   (a) copy, modify, merge, publish, distribute, sublicense, rent, lease, sell, resell,
+       or otherwise make the Software available to any third party;
+   (b) reverse engineer, decompile, disassemble, or attempt to derive the source code,
+       underlying algorithms, or structure of the Software, or bypass, remove, or alter
+       any license, signature, or proprietary notice;
+   (c) remove or alter any copyright, trademark, or other proprietary notices;
+   (d) use the Software to build a competing product or service;
+   (e) use the Software for any unlawful purpose or in violation of any applicable law.
+
+3. DOCUMENTATION AND ASSETS
+   The text, screenshots, icons, and other documentation in this repository may be
+   quoted, cited, and shared for reviews, tutorials, news coverage, and educational
+   purposes, provided that attribution to AIDebugger / Merge is given and the material
+   is not presented as your own.
+
+4. THIRD-PARTY COMPONENTS
+   The Software may include or link to third-party components that are governed by
+   their own licenses. Nothing in this License limits your rights under those licenses.
+
+5. NO WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+   INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE, AND NONINFRINGEMENT. YOUR USE OF THE SOFTWARE IS AT YOUR OWN
+   RISK.
+
+6. LIMITATION OF LIABILITY
+   TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL MERGE OR ITS
+   CONTRIBUTORS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR
+   PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS, DATA, OR GOODWILL, ARISING OUT OF OR IN
+   CONNECTION WITH THE SOFTWARE OR THIS LICENSE, EVEN IF ADVISED OF THE POSSIBILITY
+   OF SUCH DAMAGES.
+
+7. TERMINATION
+   This License is effective until terminated. Your rights under this License will
+   terminate automatically if you fail to comply with any of its terms. Upon
+   termination, you must stop using the Software and delete all copies in your
+   possession.
+
+8. MISCELLANEOUS
+   This License constitutes the entire agreement between you and Merge regarding the
+   Software. If any provision is held unenforceable, the remaining provisions remain
+   in full force and effect. A failure to enforce any right is not a waiver of that
+   right.
+
+For licensing inquiries, commercial redistribution requests, or permission for uses
+not covered above, please open an issue or contact the maintainers through GitHub.

@@ -1,0 +1,254 @@
+<div align="center">
+
+<img src="assets/icon-1024.png" width="128" height="128" alt="AIDebugger 图标" />
+
+# AIDebugger
+
+**让 AI Agent 拥有看见并操作真实移动端 WebView 的眼睛和双手。**
+
+面向 iOS / Android / H5 的 AI 原生调试工作台，内置完整的 Model Context Protocol 服务。
+
+[![Platform](https://img.shields.io/badge/platform-macOS%2012%2B%20%C2%B7%20Apple%20Silicon-0b0c1f?logo=apple&logoColor=white)](#-环境要求)
+[![Release](https://img.shields.io/github/v/release/mergedao/AIDebugger?color=7c5cff&label=release)](https://github.com/mergedao/AIDebugger/releases)
+[![Downloads](https://img.shields.io/github/downloads/mergedao/AIDebugger/total?color=22d3ee&label=downloads)](https://github.com/mergedao/AIDebugger/releases)
+[![MCP](https://img.shields.io/badge/MCP-22%20tools%20%C2%B7%203%20prompts%20%C2%B7%206%20resources-7c5cff)](#-mcp-速览)
+[![Signed by](https://img.shields.io/badge/signed%20by-Merge-8b5cf6)](#-校验签名)
+[![License](https://img.shields.io/badge/license-proprietary-64748b)](LICENSE)
+
+[English](README.md) · **简体中文** · [日本語](README.ja.md)
+
+<img src="assets/banner.png" alt="AIDebugger — 为真实移动端 WebView 而生的 AI 调试器" width="100%" />
+
+</div>
+
+---
+
+## ✨ 为什么选择 AIDebugger？
+
+移动端 H5 的 Bug，往往藏在 AI 编程助手最难触达的地方——**真机上的那个 WebView**。AIDebugger 正是为此而生。
+
+- 🧠 **为 Agent 而生。** 桌面端内置完整 MCP 服务：**22 个工具、3 个引导式 Prompt、6 个 Resource**（外加请求详情模板）。无需插件、无需云端、无需胶水脚本。
+- 👁 **真实感知。** 实时截图、带索引的可交互元素快照（`e1`、`e2`……）、DOM 文本/HTML、控制台日志、JS 异常堆栈，以及**带响应体的网络抓包**。
+- 👆 **真实交互。** 触摸点击、兼容 React/Vue 受控输入框的文本输入、按键、滑动、长按、导航与智能等待——全部通过 Chrome DevTools Protocol 下发到真机。
+- 🧰 **同时也是严肃的人类工作台。** 基于完整 DevTools 的图形界面：Elements、Console、Network、Sources、Application、React DevTools 一应俱全。
+- 📱 **iOS + Android + H5。** 通过 usbmuxd / ADB 原生发现设备，并支持桌面 Safari WebDriver 与 Chrome 远程调试目标。
+- 🔒 **本地优先。** 仅监听 `127.0.0.1`，无遥测、无账号、离线可用。
+
+---
+
+## 📸 界面截图
+
+<p align="center">
+  <img src="assets/screenshots/welcome-dark.png" width="49%" alt="AIDebugger 欢迎页与已连接设备" />
+  <img src="assets/screenshots/mcp-settings-dark.png" width="49%" alt="AI Agent · MCP 服务设置面板与 Streamable HTTP 配置" />
+</p>
+
+<p align="center"><sub>左：设备发现与引导页 —— 右：内置 MCP 服务面板（设置 → AI Agent · MCP 服务）</sub></p>
+
+---
+
+## 🚀 快速开始
+
+1. **下载**：前往 [**Releases**](https://github.com/mergedao/AIDebugger/releases/latest) 获取 `AIDebugger-1.0.0-arm64.dmg`。
+2. **安装**：打开 DMG，将 **AIDebugger** 拖入 **应用程序**。
+3. **首次启动**：右键 → **打开**（应用由 *Merge* 签名但未经 Apple 公证），或在终端执行：
+
+   ```bash
+   xattr -cr /Applications/AIDebugger.app
+   open /Applications/AIDebugger.app
+   ```
+
+4. **连接手机**：Android 开启「USB 调试」，iOS 开启「Web 检查器」，打开你的 H5 页面，在左侧栏选中它。
+5. **连接 Agent**：MCP 服务默认已启动，地址为 `http://127.0.0.1:47920/mcp`。验证：
+
+   ```bash
+   curl -s http://127.0.0.1:47920/health
+   ```
+
+> 完整步骤见 [docs/INSTALL.md](docs/INSTALL.md)
+
+---
+
+## 🤖 接入你的 AI Agent
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http aidebugger http://127.0.0.1:47920/mcp
+```
+
+**Cursor** — `~/.cursor/mcp.json`（或项目内 `.cursor/mcp.json`）：
+
+```json
+{
+  "mcpServers": {
+    "aidebugger": {
+      "url": "http://127.0.0.1:47920/mcp"
+    }
+  }
+}
+```
+
+**Codex** — `~/.codex/config.toml`：
+
+```toml
+[mcp_servers.aidebugger]
+url = "http://127.0.0.1:47920/mcp"
+```
+
+**只支持 SSE 的客户端** — 指向 `http://127.0.0.1:47920/sse`。
+
+**只支持 stdio 的客户端** — 使用内置零依赖桥接脚本：
+
+```json
+{
+  "mcpServers": {
+    "aidebugger": {
+      "command": "node",
+      "args": [
+        "/Applications/AIDebugger.app/Contents/Resources/mcp-stdio-bridge.mjs",
+        "http://127.0.0.1:47920/mcp"
+      ]
+    }
+  }
+}
+```
+
+在应用内打开 **设置（`⌘,`）→ AI Agent · MCP 服务**，可以查看运行状态、修改端口（默认 `47920`），并一键**复制 Agent 接入配置**。
+
+然后直接对 Agent 说：
+
+> *「打开我手机上的 H5 页面，点击登录按钮，看看 /api/login 这个请求为什么失败。」*
+
+Agent 会自动执行 `list_devices` → `select_target` → `screenshot` → `snapshot_elements` → `click` → `get_errors` → `list_network_requests` → `get_network_detail`，并给出根因分析。
+
+更多客户端配置：[docs/MCP.md → 接入客户端](docs/MCP.md#connect-a-client)
+
+---
+
+## 🧰 MCP 速览
+
+| | 数量 | 亮点 |
+| --- | --- | --- |
+| **工具 Tools** | 22 | 设备发现、截图、元素快照、点击/输入/滑动、JS 执行、Console、报错、网络及响应体、存储、原始 CDP |
+| **提示 Prompts** | 3 | `debug_page`、`investigate_network_failure`、`reproduce_user_flow` |
+| **资源 Resources** | 6 + 1 模板 | `mobile://status`、`devices`、`page`、`errors`、`console`、`network`、`network/{requestId}` |
+| **传输协议** | 3 | Streamable HTTP · HTTP + SSE · stdio 桥接 |
+
+<details>
+<summary><b>全部 22 个工具</b>（点击展开）</summary>
+
+| 分类 | 工具 | 作用 |
+| --- | --- | --- |
+| 设备 | `list_devices` | 列出已连接设备、可调试应用与 WebView 目标 |
+| 设备 | `select_target` | 连接指定目标，并自动开启 Console / 报错 / 网络抓包 |
+| 感知 | `get_page_info` | URL、标题、视口、DPR、滚动位置、UA、抓包计数 |
+| 感知 | `screenshot` | 实时截图（JPEG / PNG，可整页） |
+| 感知 | `snapshot_elements` | 带索引的可交互元素（ref、文本、角色、位置、选择器） |
+| 感知 | `get_dom` | 页面或指定节点的文本、清洗后 HTML、outerHTML |
+| 交互 | `click` | 按 ref / 选择器 / 坐标点击，支持双击 |
+| 交互 | `type_text` | 向输入框 / textarea / contenteditable 输入，可提交 |
+| 交互 | `press_key` | Enter、Escape、Backspace、Tab、方向键等，支持修饰键 |
+| 交互 | `scroll_or_swipe` | 滚动页面/容器，或模拟触摸滑动 |
+| 交互 | `hover_or_long_press` | 悬停或移动端长按（可调时长） |
+| 交互 | `navigate` | 跳转 / 刷新 / 后退 / 前进 |
+| 交互 | `wait_for` | 等待选择器或文本出现/消失，或固定延时 |
+| 交互 | `evaluate_js` | 执行任意 JS（支持 async）并返回 JSON 结果 |
+| 观测 | `get_console_logs` | 按级别与关键词筛选 Console 日志 |
+| 观测 | `get_errors` | JS 异常 + Console 报错 + 失败请求 + 4xx/5xx 汇总 |
+| 观测 | `list_network_requests` | 请求列表：方法、URL、状态码、耗时、类型、失败原因 |
+| 观测 | `get_network_detail` | 请求/响应头、POST 载荷、解码后的响应体 |
+| 观测 | `clear_captures` | 清空 Console / 报错 / 网络缓冲 |
+| 存储 | `get_storage` | Cookie（含 HttpOnly）、localStorage、sessionStorage |
+| 存储 | `set_storage` | 设置 / 删除 localStorage、sessionStorage、Cookie |
+| 进阶 | `send_cdp` | 直接发送任意 Chrome DevTools Protocol 命令 |
+
+</details>
+
+完整参数、Prompt、Resource 与示例 → **[docs/MCP.md](docs/MCP.md)**
+
+---
+
+## 🔍 工作原理
+
+```text
+AI Agent（MCP 客户端）
+      │  Streamable HTTP · SSE · stdio 桥接
+      ▼
+AIDebugger 桌面应用
+  ├─ 内置 MCP 服务（127.0.0.1:47920，零依赖）
+  └─ 设备适配层 ── USB / 局域网 ──► iOS · Android · Safari · Chrome
+```
+
+- **一个会话，两个使用者**：人类使用的 DevTools 界面与 AI Agent 共享同一个已连接目标；MCP 的 CDP 请求使用独立 ID 区间，不会干扰界面。
+- **事件镜像**：Console、异常、网络流量在 UI 照常接收的同时，被静默写入内存环形缓冲，供 Agent 随时读取。
+- **稳健的工具实现**：CDP 原生输入失败时自动回退到 DOM 事件；元素快照返回紧凑 ref，节省 Agent 的上下文 token。
+
+更多细节 → **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**
+
+---
+
+## 📋 环境要求
+
+| | |
+| --- | --- |
+| **Mac** | Apple Silicon（arm64） |
+| **macOS** | 12.0 Monterey 及以上 |
+| **Android** | 开启 USB 调试；`adb` 在 PATH 中（Android SDK Platform-Tools） |
+| **iOS** | USB 连接并信任；开启「设置 → Safari → 高级 → Web 检查器」 |
+| **Agent** | 任意 MCP 客户端：Claude Code、Cursor、Codex、Windsurf、Cline、Zed…… |
+
+---
+
+## 🔐 校验签名
+
+所有发布包均由 **Merge** 身份签名（`CN=Merge, O=Merge`）：
+
+```bash
+codesign -dv /Applications/AIDebugger.app 2>&1 | grep -E 'Identifier|Authority'
+# Identifier=dev.merge.aidebugger
+# Authority=Merge
+
+codesign --verify --deep --strict /Applications/AIDebugger.app && echo "signature OK"
+shasum -a 256 ~/Downloads/AIDebugger-1.0.0-arm64.dmg   # 与 SHA256SUMS.txt 对比
+```
+
+AIDebugger 是**闭源商业软件**，本仓库仅托管文档与发布二进制。详见 [LICENSE](LICENSE) 与 [SECURITY.md](SECURITY.md)。
+
+---
+
+## 🩺 常见问题
+
+| 现象 | 解决方法 |
+| --- | --- |
+| 提示「应用已损坏 / 无法打开」 | 右键 → 打开，或执行 `xattr -cr /Applications/AIDebugger.app` |
+| Android 没有可调试应用 | 检查 `adb devices`、确认已同意 RSA 授权、将 WebView 切到前台 |
+| iPhone 未出现 | 信任此电脑、开启 Web 检查器、重启目标应用 |
+| 端口 47920 被占用 | 在 设置 → AI Agent · MCP 服务 中修改端口 |
+| 客户端看不到工具 | 确认地址为 `http://127.0.0.1:47920/mcp`（或 `/sse`），重启客户端 |
+
+更多 → **[docs/FAQ.md](docs/FAQ.md)**
+
+---
+
+## 📚 文档导航
+
+- [安装与首次启动](docs/INSTALL.md)
+- [MCP 参考：工具、Prompt、Resource、客户端配置](docs/MCP.md)
+- [架构说明](docs/ARCHITECTURE.md)
+- [FAQ 与故障排查](docs/FAQ.md)
+- [更新日志](CHANGELOG.md)
+- [安全策略](SECURITY.md)
+- [参与贡献](CONTRIBUTING.md)
+
+---
+
+## 📄 许可证
+
+Copyright © 2026 **Merge**. All rights reserved.
+
+AIDebugger 为闭源软件，仅以二进制形式发布，不提供源代码。完整条款见 [LICENSE](LICENSE)。
+
+<div align="center">
+  <sub>由 <b>Merge</b> 用 💜 打造 —— 让你的 Agent 看见真实的移动 Web。</sub>
+</div>

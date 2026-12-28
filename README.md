@@ -1,0 +1,277 @@
+<div align="center">
+
+<img src="assets/icon-1024.png" width="128" height="128" alt="AIDebugger icon" />
+
+# AIDebugger
+
+**Give your AI agent eyes and hands on real mobile WebViews.**
+
+An AI-native debugging workbench for iOS, Android, and H5 pages — with a complete
+Model Context Protocol server built in.
+
+[![Platform](https://img.shields.io/badge/platform-macOS%2012%2B%20%C2%B7%20Apple%20Silicon-0b0c1f?logo=apple&logoColor=white)](#-requirements)
+[![Release](https://img.shields.io/github/v/release/mergedao/AIDebugger?color=7c5cff&label=release)](https://github.com/mergedao/AIDebugger/releases)
+[![Downloads](https://img.shields.io/github/downloads/mergedao/AIDebugger/total?color=22d3ee&label=downloads)](https://github.com/mergedao/AIDebugger/releases)
+[![MCP](https://img.shields.io/badge/MCP-22%20tools%20%C2%B7%203%20prompts%20%C2%B7%206%20resources-7c5cff)](#-mcp-at-a-glance)
+[![Signed by](https://img.shields.io/badge/signed%20by-Merge-8b5cf6)](#-verify-the-signature)
+[![License](https://img.shields.io/badge/license-proprietary-64748b)](LICENSE)
+
+**English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+
+<img src="assets/banner.png" alt="AIDebugger — AI-native debugging for real mobile WebViews" width="100%" />
+
+</div>
+
+---
+
+## ✨ Why AIDebugger?
+
+Mobile H5 bugs live in the last place your AI coding agent can reach: the **actual
+WebView on the actual phone**. AIDebugger fixes that.
+
+- 🧠 **Built for agents.** A complete MCP server is embedded in the desktop app —
+  22 tools, 3 guided prompts, and 6 resources (plus a request-detail template).
+  No plugins, no cloud, no glue scripts.
+- 👁 **Real perception.** Live screenshots, indexed interactive-element snapshots
+  (`e1`, `e2`, …), DOM text/HTML, console logs, JS stack traces, and network
+  requests **with decoded response bodies**.
+- 👆 **Real interaction.** Touch taps, typing that works with React/Vue controlled
+  inputs, key presses, swipes, long-press, navigation, and smart waits — dispatched
+  through Chrome DevTools Protocol to the real device.
+- 🧰 **A serious human workbench too.** A full DevTools-powered UI for Elements,
+  Console, Network, Sources, Application, React DevTools, and more.
+- 📱 **iOS + Android + H5.** Native discovery over usbmuxd and ADB, plus desktop
+  Safari WebDriver and Chrome remote targets.
+- 🔒 **Local by default.** Binds to `127.0.0.1`, no telemetry, no account, works offline.
+
+---
+
+## 📸 Screenshots
+
+<p align="center">
+  <img src="assets/screenshots/welcome-dark.png" width="49%" alt="AIDebugger welcome screen with connected device" />
+  <img src="assets/screenshots/mcp-settings-dark.png" width="49%" alt="AI Agent · MCP 服务 settings panel with Streamable HTTP config" />
+</p>
+
+<p align="center"><sub>Left: device discovery and onboarding — Right: the embedded MCP service panel (Settings → AI Agent · MCP 服务)</sub></p>
+
+---
+
+## 🚀 Quick start
+
+1. **Download** `AIDebugger-1.0.0-arm64.dmg` from
+   [**Releases**](https://github.com/mergedao/AIDebugger/releases/latest).
+2. **Install** — open the DMG and drag **AIDebugger** into **Applications**.
+3. **First launch** — right-click → **Open** (the build is signed by *Merge* but not
+   notarized), or run:
+
+   ```bash
+   xattr -cr /Applications/AIDebugger.app
+   open /Applications/AIDebugger.app
+   ```
+
+4. **Connect a phone** — enable USB debugging (Android) or Web Inspector (iOS), open
+   your H5 page, and pick it in the sidebar.
+5. **Connect your agent** — the MCP server is already running at
+   `http://127.0.0.1:47920/mcp`. Check it:
+
+   ```bash
+   curl -s http://127.0.0.1:47920/health
+   ```
+
+> Full walkthrough: [docs/INSTALL.md](docs/INSTALL.md)
+
+---
+
+## 🤖 Connect your AI agent
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http aidebugger http://127.0.0.1:47920/mcp
+```
+
+**Cursor** — `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
+
+```json
+{
+  "mcpServers": {
+    "aidebugger": {
+      "url": "http://127.0.0.1:47920/mcp"
+    }
+  }
+}
+```
+
+**Codex** — `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.aidebugger]
+url = "http://127.0.0.1:47920/mcp"
+```
+
+**SSE-only client** — point it to `http://127.0.0.1:47920/sse`.
+
+**stdio-only client** — use the bundled zero-dependency bridge:
+
+```json
+{
+  "mcpServers": {
+    "aidebugger": {
+      "command": "node",
+      "args": [
+        "/Applications/AIDebugger.app/Contents/Resources/mcp-stdio-bridge.mjs",
+        "http://127.0.0.1:47920/mcp"
+      ]
+    }
+  }
+}
+```
+
+In the app, **Settings (`⌘,`) → AI Agent · MCP 服务** shows the live status, lets you
+change the port (default `47920`), and has a one-click **copy agent JSON** button.
+
+Then just ask your agent:
+
+> *"Open the H5 page on my phone, tap the login button, and tell me why the request
+> to /api/login fails."*
+
+The agent will call `list_devices` → `select_target` → `screenshot` →
+`snapshot_elements` → `click` → `get_errors` → `list_network_requests` →
+`get_network_detail` and report the root cause.
+
+More client configs: [docs/MCP.md → Connect a client](docs/MCP.md#connect-a-client).
+
+---
+
+## 🧰 MCP at a glance
+
+| | Count | Highlights |
+| --- | --- | --- |
+| **Tools** | 22 | devices, screenshots, element snapshots, tap/type/swipe, JS eval, console, errors, network + bodies, storage, raw CDP |
+| **Prompts** | 3 | `debug_page`, `investigate_network_failure`, `reproduce_user_flow` |
+| **Resources** | 6 + 1 template | `mobile://status`, `devices`, `page`, `errors`, `console`, `network`, `network/{requestId}` |
+| **Transports** | 3 | Streamable HTTP · HTTP + SSE · stdio bridge |
+
+<details>
+<summary><b>All 22 tools</b> (click to expand)</summary>
+
+| Category | Tool | What it does |
+| --- | --- | --- |
+| Devices | `list_devices` | List connected devices, debuggable apps, and WebView targets |
+| Devices | `select_target` | Attach to a target and enable console / error / network capture |
+| Perception | `get_page_info` | URL, title, viewport, DPR, scroll, user agent, capture counters |
+| Perception | `screenshot` | Live screenshot as an image (JPEG/PNG, optional full page) |
+| Perception | `snapshot_elements` | Indexed interactive elements with refs, text, role, box, selector |
+| Perception | `get_dom` | Text, cleaned HTML, or outerHTML of the page or a selector |
+| Interaction | `click` | Tap/click by ref, selector, or coordinates (double-click supported) |
+| Interaction | `type_text` | Type into inputs / textareas / contenteditable, optional submit |
+| Interaction | `press_key` | Enter, Escape, Backspace, Tab, arrows, with modifiers |
+| Interaction | `scroll_or_swipe` | Scroll page/container or simulate touch swipe (from → to) |
+| Interaction | `hover_or_long_press` | Hover or mobile long-press with custom duration |
+| Interaction | `navigate` | goto / reload / back / forward |
+| Interaction | `wait_for` | Wait for selector or text (visible/hidden) or a delay |
+| Interaction | `evaluate_js` | Run arbitrary JS (async supported) and get JSON result |
+| Observability | `get_console_logs` | Console messages filtered by level and search |
+| Observability | `get_errors` | JS exceptions + console errors + failed requests + 4xx/5xx |
+| Observability | `list_network_requests` | Requests with method, URL, status, timing, type, failure |
+| Observability | `get_network_detail` | Headers, POST payload, decoded response body |
+| Observability | `clear_captures` | Clear console / error / network buffers |
+| Storage | `get_storage` | Cookies (incl. HttpOnly), localStorage, sessionStorage |
+| Storage | `set_storage` | Set / delete localStorage, sessionStorage, or cookie |
+| Power | `send_cdp` | Raw Chrome DevTools Protocol command escape hatch |
+
+</details>
+
+Full parameter reference, prompts, resources, and examples → **[docs/MCP.md](docs/MCP.md)**
+
+---
+
+## 🔍 How it works
+
+```text
+AI Agent (MCP client)
+      │  Streamable HTTP · SSE · stdio bridge
+      ▼
+AIDebugger desktop app
+  ├─ Embedded MCP server  (127.0.0.1:47920, zero dependencies)
+  └─ Device adaptor ── USB / local network ──► iOS · Android · Safari · Chrome
+```
+
+- **One session, two users** — the human DevTools UI and your AI agent share the same
+  attached target; MCP CDP traffic uses a private ID range and never confuses the UI.
+- **Event mirroring** — console, exceptions, and network traffic are silently captured
+  into in-memory ring buffers while the DevTools UI still receives everything.
+- **Resilient tools** — native CDP input with DOM fallbacks; element snapshots return
+  compact refs so agents spend fewer tokens.
+
+Read more → **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**
+
+---
+
+## 📋 Requirements
+
+| | |
+| --- | --- |
+| **Mac** | Apple Silicon (arm64) |
+| **macOS** | 12.0 Monterey or later |
+| **Android** | USB debugging on; `adb` in PATH (Android SDK Platform-Tools) |
+| **iOS** | USB + Trust; *Settings → Safari → Advanced → Web Inspector* on |
+| **Agent** | Any MCP client — Claude Code, Cursor, Codex, Windsurf, Cline, Zed, … |
+
+---
+
+## 🔐 Verify the signature
+
+Every release is signed with the **Merge** identity (`CN=Merge, O=Merge`):
+
+```bash
+codesign -dv /Applications/AIDebugger.app 2>&1 | grep -E 'Identifier|Authority'
+# Identifier=dev.merge.aidebugger
+# Authority=Merge
+
+codesign --verify --deep --strict /Applications/AIDebugger.app && echo "signature OK"
+shasum -a 256 ~/Downloads/AIDebugger-1.0.0-arm64.dmg   # compare with SHA256SUMS.txt
+```
+
+AIDebugger is **proprietary, closed-source** software; this repository hosts docs
+and release binaries only. See [LICENSE](LICENSE) and [SECURITY.md](SECURITY.md).
+
+---
+
+## 🩺 Troubleshooting
+
+| Symptom | Fix |
+| --- | --- |
+| "App is damaged / cannot be opened" | Right-click → Open, or `xattr -cr /Applications/AIDebugger.app` |
+| No debuggable apps on Android | Check `adb devices`, accept the RSA prompt, bring the WebView to foreground |
+| iPhone not listed | Trust the Mac, enable Web Inspector, restart the app |
+| Port 47920 in use | Change the port in Settings → AI Agent · MCP 服务 |
+| Client sees no tools | Confirm `http://127.0.0.1:47920/mcp` (or `/sse`), restart the client |
+
+More → **[docs/FAQ.md](docs/FAQ.md)**
+
+---
+
+## 📚 Documentation
+
+- [Install & first launch](docs/INSTALL.md)
+- [MCP reference: tools, prompts, resources, client configs](docs/MCP.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [FAQ & troubleshooting](docs/FAQ.md)
+- [Changelog](CHANGELOG.md)
+- [Security policy](SECURITY.md)
+- [Contributing](CONTRIBUTING.md)
+
+---
+
+## 📄 License
+
+Copyright © 2026 **Merge**. All rights reserved.
+
+AIDebugger is proprietary software distributed as binary releases. No source code is
+provided. See [LICENSE](LICENSE) for the full terms.
+
+<div align="center">
+  <sub>Built with 💜 by <b>Merge</b> — make your agents see the real mobile web.</sub>
+</div>

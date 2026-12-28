@@ -1,0 +1,75 @@
+name: 🐛 Bug report
+description: Something in AIDebugger or its MCP server is not working as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please **do not** include sensitive data (tokens, cookies, private URLs).
+        For security issues, see [SECURITY.md](https://github.com/mergedao/AIDebugger/blob/main/SECURITY.md) instead.
+  - type: input
+    id: version
+    attributes:
+      label: AIDebugger version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version & chip
+      placeholder: "macOS 15.5 · Apple M3"
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Target platform
+      options:
+        - Android
+        - iOS
+        - Desktop Safari / Chrome
+        - Not device-related (UI / MCP server / install)
+    validations:
+      required: true
+  - type: input
+    id: device-info
+    attributes:
+      label: Device & OS version
+      placeholder: "e.g. 23090RA98C · Android 16, or iPhone 15 · iOS 18.2"
+  - type: input
+    id: agent
+    attributes:
+      label: MCP client / agent (if applicable)
+      placeholder: "Claude Code 1.x, Cursor 1.x, Codex, …"
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Connect device ...
+        2. Open page ...
+        3. Call tool / click ...
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence (tool call, error message, screenshot, /health output)
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I am on the latest release
+          required: true
+        - label: I searched existing issues and the FAQ
+          required: true
