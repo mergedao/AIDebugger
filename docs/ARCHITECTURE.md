@@ -17,8 +17,8 @@ together. (The project is binary-only; this is a conceptual overview, not source
 │  ┌────────────────────────┐   ┌────────────────────────────────────────────┐
 │  │  Embedded MCP Server   │◄──┤  Desktop UI (DevTools-powered workbench)   │
 │  │  127.0.0.1:47920       │   │  Elements · Console · Network · Sources    │
-│  │  22 tools / 3 prompts  │   │  Home · bottom-left dock: theme / guide /  │
-│  │  6 resources           │   │  diagnostics / Settings & MCP (UI layer)   │
+│  │  34 tools / 3 prompts  │   │  Home · bottom-left dock: theme / guide /  │
+│  │  7 resources           │   │  diagnostics / Settings & MCP (UI layer)   │
 │  │                        │   └────────────────────────────────────────────┘
 │  └───────────┬────────────┘                                                  │
 │              │ CDP commands / events (multiplexed with the UI session)       │
@@ -64,7 +64,7 @@ events into in-memory ring buffers for console, errors, and network capture.
 
 - **Transports:** Streamable HTTP (`POST/GET/DELETE /mcp`), legacy HTTP + SSE
   (`GET /sse`, `POST /messages`), and a stdio bridge script for stdio-only clients.
-- **Capabilities:** 22 tools, 3 prompts, 6 resources + 1 resource template.
+- **Capabilities:** 34 tools (WebView/CDP + ADB), 3 prompts, 7 resources.
 - **Safety:** binds to `127.0.0.1` only, no telemetry, no cloud dependency.
 - **Resilience:** tools fall back gracefully (for example, native input dispatch falls
   back to synthetic DOM events; CDP body reads fall back to `Network.getRequestPostData`).

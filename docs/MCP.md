@@ -1,12 +1,12 @@
 # MCP Reference
 
 AIMWDebugger embeds a complete [Model Context Protocol](https://modelcontextprotocol.io)
-server that bridges AI agents to real mobile WebViews. Everything is local and
+server that bridges AI agents to real mobile WebViews and Android devices. Everything is local and
 zero-dependency — it is built into the desktop app.
 
 - **Default endpoint:** `http://127.0.0.1:47920/mcp`
 - **Protocol:** MCP JSON-RPC 2.0 over Streamable HTTP, legacy HTTP + SSE, or stdio via the bundled bridge
-- **Capabilities:** `tools` (22), `prompts` (3), `resources` (6 + 1 template)
+- **Capabilities:** `tools` (34), `prompts` (3), `resources` (7)
 - **Server name:** `AIMWDebugger Mobile DevTools MCP`
 
 ## Transports
@@ -94,7 +94,7 @@ url = "http://127.0.0.1:47920/mcp"
 
 The bridge accepts the endpoint as the first argument or via `AIDEBUGGER_MCP_URL`.
 
-## Tools (22)
+## Tools (34)
 
 ### Devices & targets
 
@@ -143,6 +143,23 @@ The bridge accepts the endpoint as the first argument or via `AIDEBUGGER_MCP_URL
 | `set_storage` | Set or delete a `localStorage` / `sessionStorage` / cookie entry. | `store`, `key`, `value`, `delete`, `domain`, `path` |
 | `send_cdp` | Escape hatch: send any raw Chrome DevTools Protocol command to the active target. | `method`, `params` |
 
+### Android / ADB deep diagnostics
+
+| Tool | What it does | Key arguments |
+| --- | --- | --- |
+| `adb_devices` | List Android devices visible to ADB (serial, state, model). | — |
+| `adb_logcat` | Recent logcat output; filter by tag and level, cap lines, or clear the buffer. | `tag`, `level`, `lines`, `clear` |
+| `adb_packages` | Installed packages, optionally filtered by name fragment. | `filter` |
+| `adb_processes` | Running processes with PID, user and CPU/memory. | — |
+| `adb_meminfo` | Memory summary (`dumpsys meminfo`). | `package` |
+| `adb_top` | Top CPU-consuming processes (`top -n 1`). | — |
+| `adb_activity` | Current foreground activity and focused window. | — |
+| `adb_network` | Connectivity, interfaces and routes. | — |
+| `adb_battery` | Battery level and charging state. | — |
+| `adb_screencap` | Full device display screenshot (raw `screencap`). | — |
+| `adb_touch` | Inject tap / swipe / text / keyevent on the device. | `action`, `x`, `y`, `text`, `key` |
+| `adb_wm` | Display size and density (`wm size` / `wm density`). | — |
+
 ## Prompts (3)
 
 Prompts are ready-made workflows the agent can fetch with `prompts/get`.
@@ -153,7 +170,7 @@ Prompts are ready-made workflows the agent can fetch with `prompts/get`.
 | `investigate_network_failure` | Find failing requests, inspect payload/response body, correlate with console errors. | `urlPattern` (optional) |
 | `reproduce_user_flow` | Step through a user flow on the real device and verify each step visually. | `steps` (required) |
 
-## Resources (6 + 1 template)
+## Resources (7)
 
 | URI | Contents |
 | --- | --- |
@@ -163,7 +180,7 @@ Prompts are ready-made workflows the agent can fetch with `prompts/get`.
 | `mobile://errors` | Captured console & network errors |
 | `mobile://console` | Captured console logs |
 | `mobile://network` | Captured network requests |
-| `mobile://network/{requestId}` | Full detail of one captured request (template) |
+| `mobile://skill` | Complete agent skill: MCP initialization, all 34 tools, and mobile debugging playbooks |
 
 ## Example: a complete agent loop
 

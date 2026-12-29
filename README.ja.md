@@ -9,10 +9,11 @@
 iOS / Android / H5 ページのための AI ネイティブなデバッグワークベンチ。完全な Model Context Protocol サーバーを内蔵しています。
 
 [![Platform](https://img.shields.io/badge/platform-macOS%2012%2B%20%C2%B7%20Apple%20Silicon-0b0c1f?logo=apple&logoColor=white)](#-動作環境)
-[![Release](https://img.shields.io/github/v/release/mergedao/AIMWDebugger?color=7c5cff&label=release)](https://github.com/mergedao/AIMWDebugger/releases)
-[![Downloads](https://img.shields.io/github/downloads/mergedao/AIMWDebugger/total?color=22d3ee&label=downloads)](https://github.com/mergedao/AIMWDebugger/releases)
-[![MCP](https://img.shields.io/badge/MCP-22%20tools%20%C2%B7%203%20prompts%20%C2%B7%206%20resources-7c5cff)](#-mcp-概要)
-[![Signed by](https://img.shields.io/badge/signed%20by-Merge-8b5cf6)](#-署名の検証)
+[![Release](https://img.shields.io/github/v/release/mergedao/AIMWDebugger?color=12b8d4&label=release)](https://github.com/mergedao/AIMWDebugger/releases)
+[![Downloads](https://img.shields.io/github/downloads/mergedao/AIMWDebugger/total?color=0ea5b7&label=downloads)](https://github.com/mergedao/AIMWDebugger/releases)
+[![MCP](https://img.shields.io/badge/MCP-34%20tools%20%C2%B7%203%20prompts%20%C2%B7%207%20resources-12b8d4)](#-mcp-概要)
+[![Signed by](https://img.shields.io/badge/signed%20by-Merge-0ea5b7)](#-署名の検証)
+[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%EF%B8%8F-ec4899)](#sponsor)
 [![License](https://img.shields.io/badge/license-proprietary-64748b)](LICENSE)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **日本語**
@@ -27,7 +28,7 @@ iOS / Android / H5 ページのための AI ネイティブなデバッグワー
 
 モバイル H5 のバグは、AI コーディングエージェントが最も届きにくい場所に潜んでいます——**実機の上の本物の WebView** です。AIMWDebugger はそこを解決します。
 
-- 🧠 **エージェントのために設計。** デスクトップアプリに完全な MCP サーバーを内蔵：**22 ツール・3 プロンプト・6 リソース**（＋リクエスト詳細テンプレート）。プラグインもクラウドも接着スクリプトも不要。
+- 🧠 **エージェントのために設計。** デスクトップアプリに完全な MCP サーバーを内蔵：**34 ツール（WebView/CDP + Android ADB ディープ診断）・3 プロンプト・7 リソース**。プラグインもクラウドも接着スクリプトも不要。
 - 👁 **本物の知覚。** ライブスクリーンショット、インデックス付きの操作可能要素スナップショット（`e1`, `e2`, …）、DOM テキスト / HTML、コンソールログ、JS 例外スタック、そして**デコード済みレスポンスボディ付き**のネットワークキャプチャ。
 - 👆 **本物の操作。** タッチタップ、React / Vue の制御コンポーネント対応の入力、キー操作、スワイプ、長押し、ナビゲーション、スマート待機——すべて Chrome DevTools Protocol 経由で実機に配送。
 - 🧰 **人間のための本格ワークベンチ。** 最新の chrome-devtools-frontend を同梱した DevTools ベースの UI。Elements・Console・Network・Sources・Application・React DevTools を備えています。
@@ -51,6 +52,18 @@ iOS / Android / H5 ページのための AI ネイティブなデバッグワー
 </p>
 
 <p align="center"><sub>ホーム（ダーク / ライト）· テーマと言語 · セットアップガイド · デバイス診断 · 設定 &amp; MCP —— 4 つのパネルは左下のドックに</sub></p>
+
+---
+
+## 🎬 デモ
+
+<p align="center">
+  <a href="assets/demo/demo.mp4" title="37 秒のデモを再生（MP4）">
+    <img src="assets/demo/demo.gif" width="92%" alt="AIMWDebugger デモ：実機 Android を接続し、内蔵 Chrome DevTools で H5 ページを調査、MCP エージェントがページをタップして操作" />
+  </a>
+</p>
+
+<p align="center"><sub>実機 Android での収録 · 37 秒 · <a href="assets/demo/demo.mp4">MP4 を再生</a> · <a href="assets/demo/poster.png">ポスター</a></sub></p>
 
 ---
 
@@ -137,13 +150,13 @@ url = "http://127.0.0.1:47920/mcp"
 
 | | 数 | ハイライト |
 | --- | --- | --- |
-| **ツール** | 22 | デバイス検出、スクリーンショット、要素スナップショット、タップ / 入力 / スワイプ、JS 実行、コンソール、エラー、ネットワーク＋ボディ、ストレージ、生 CDP |
+| **ツール** | 34 | デバイス検出、スクリーンショット、要素スナップショット、タップ / 入力 / スワイプ、JS 実行、コンソール、エラー、ネットワーク＋ボディ、ストレージ、生 CDP、さらに 12 個の Android ADB ディープ診断ツール |
 | **プロンプト** | 3 | `debug_page`、`investigate_network_failure`、`reproduce_user_flow` |
-| **リソース** | 6 + 1 テンプレート | `mobile://status`、`devices`、`page`、`errors`、`console`、`network`、`network/{requestId}` |
+| **リソース** | 7 | `mobile://status`、`devices`、`page`、`errors`、`console`、`network`、`skill` |
 | **トランスポート** | 3 | Streamable HTTP · HTTP + SSE · stdio ブリッジ |
 
 <details>
-<summary><b>全 22 ツール</b>（クリックで展開）</summary>
+<summary><b>全 34 ツール</b>（クリックで展開）</summary>
 
 | カテゴリ | ツール | 説明 |
 | --- | --- | --- |
@@ -169,6 +182,18 @@ url = "http://127.0.0.1:47920/mcp"
 | ストレージ | `get_storage` | Cookie（HttpOnly 含む）、localStorage、sessionStorage |
 | ストレージ | `set_storage` | localStorage、sessionStorage、Cookie の設定 / 削除 |
 | 拡張 | `send_cdp` | 任意の Chrome DevTools Protocol コマンドを直接送信 |
+| Android / ADB | `adb_devices` | ADB から見える Android デバイス一覧（serial、状態、モデル） |
+| Android / ADB | `adb_logcat` | logcat ログを取得（タグ・レベルで絞り込み、クリアも可） |
+| Android / ADB | `adb_packages` | インストール済みパッケージ一覧（名前で絞り込み可） |
+| Android / ADB | `adb_processes` | 実行中のプロセス一覧（PID、ユーザー、CPU・メモリ） |
+| Android / ADB | `adb_meminfo` | デバイスのメモリ概要（`dumpsys meminfo`） |
+| Android / ADB | `adb_top` | CPU 使用率が高いプロセス（`top -n 1`） |
+| Android / ADB | `adb_activity` | フォアグラウンド Activity とフォーカス中のウィンドウ |
+| Android / ADB | `adb_network` | ネットワーク接続・インターフェース・ルートの概要 |
+| Android / ADB | `adb_battery` | バッテリー残量と充電状態 |
+| Android / ADB | `adb_screencap` | 端末画面全体のスクリーンショット（WebView ではなくディスプレイ全体） |
+| Android / ADB | `adb_touch` | タップ / スワイプ / テキスト入力 / keyevent を注入 |
+| Android / ADB | `adb_wm` | 画面サイズと密度（`wm size` / `wm density`） |
 
 </details>
 
@@ -247,6 +272,17 @@ AIMWDebugger は**プロプライエタリ（クローズドソース）**ソフ
 - [変更履歴](CHANGELOG.md)
 - [セキュリティポリシー](SECURITY.md)
 - [コントリビューション](CONTRIBUTING.md)
+
+---
+
+<a id="sponsor"></a>
+## ❤️ スポンサー
+
+<p align="center">
+  <a href="https://github.com/mergedao"><img src="assets/donate/sponsor.svg" width="460" alt="WeChat Pay または Alipay で AIMWDebugger を支援" /></a>
+</p>
+
+AIMWDebugger は無料・ローカルファーストで、個人の時間で開発しています。役に立ったと感じていただけたら、**WeChat Pay** または **Alipay** でのご支援を歓迎します。QR コードは [@mergedao](https://github.com/mergedao) までお問い合わせください。ありがとうございます！❤️
 
 ---
 

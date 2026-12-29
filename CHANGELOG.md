@@ -44,15 +44,18 @@ First public release. 🎉
 
 ### Embedded MCP server
 
-- **22 tools** covering device discovery, screenshots, DOM snapshots, clicking,
+- **34 tools** covering device discovery, screenshots, DOM snapshots, clicking,
   typing, key presses, scrolling/swiping, hover/long-press, navigation, waiting,
   JavaScript evaluation, console logs, error reports, network inspection with
-  response bodies, storage/cookies, and raw CDP.
+  response bodies, storage/cookies, and raw CDP — plus **12 Android ADB
+deep-diagnostics tools** (`adb_devices`, `adb_logcat`, `adb_packages`,
+  `adb_processes`, `adb_meminfo`, `adb_top`, `adb_activity`, `adb_network`,
+  `adb_battery`, `adb_screencap`, `adb_touch`, `adb_wm`).
 - **3 built-in prompts**: `debug_page`, `investigate_network_failure`,
   `reproduce_user_flow` — guided workflows agents can pull directly.
-- **6 resources + 1 template**: `mobile://status`, `mobile://devices`,
-  `mobile://page`, `mobile://errors`, `mobile://console`, `mobile://network`,
-  and `mobile://network/{requestId}`.
+- **7 resources**: `mobile://status`, `mobile://devices`, `mobile://page`,
+  `mobile://errors`, `mobile://console`, `mobile://network`, and `mobile://skill`
+  (a complete agent playbook for initialization and debugging).
 - **Transports**: Streamable HTTP (`POST/GET/DELETE /mcp`), legacy HTTP + SSE
   (`GET /sse` + `POST /messages`), health endpoint (`GET /health`), and a
   zero-dependency stdio bridge for stdio-only clients.
@@ -66,5 +69,11 @@ First public release. 🎉
 - Trilingual README: English, 简体中文, 日本語.
 - Guides: [Install](docs/INSTALL.md), [MCP reference](docs/MCP.md),
   [Architecture](docs/ARCHITECTURE.md), [FAQ & troubleshooting](docs/FAQ.md).
+- 37-second product demo recorded on a real Android device: `assets/demo/demo.mp4`,
+  inline preview GIF, poster, and a Demo section in all three READMEs.
+- Sponsor entry (`#sponsor` + GitHub Funding custom link) with WeChat Pay / Alipay
+  support card in all three READMEs.
+- Documentation counts and MCP tables corrected to 34 tools / 3 prompts / 7 resources;
+  badge palette aligned with the Cyan theme.
 
 [1.0.0]: https://github.com/mergedao/AIMWDebugger/releases/tag/v1.0.0

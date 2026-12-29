@@ -9,10 +9,11 @@
 面向 iOS / Android / H5 的 AI 原生调试工作台，内置完整的 Model Context Protocol 服务。
 
 [![Platform](https://img.shields.io/badge/platform-macOS%2012%2B%20%C2%B7%20Apple%20Silicon-0b0c1f?logo=apple&logoColor=white)](#-环境要求)
-[![Release](https://img.shields.io/github/v/release/mergedao/AIMWDebugger?color=7c5cff&label=release)](https://github.com/mergedao/AIMWDebugger/releases)
-[![Downloads](https://img.shields.io/github/downloads/mergedao/AIMWDebugger/total?color=22d3ee&label=downloads)](https://github.com/mergedao/AIMWDebugger/releases)
-[![MCP](https://img.shields.io/badge/MCP-22%20tools%20%C2%B7%203%20prompts%20%C2%B7%206%20resources-7c5cff)](#-mcp-速览)
-[![Signed by](https://img.shields.io/badge/signed%20by-Merge-8b5cf6)](#-校验签名)
+[![Release](https://img.shields.io/github/v/release/mergedao/AIMWDebugger?color=12b8d4&label=release)](https://github.com/mergedao/AIMWDebugger/releases)
+[![Downloads](https://img.shields.io/github/downloads/mergedao/AIMWDebugger/total?color=0ea5b7&label=downloads)](https://github.com/mergedao/AIMWDebugger/releases)
+[![MCP](https://img.shields.io/badge/MCP-34%20tools%20%C2%B7%203%20prompts%20%C2%B7%207%20resources-12b8d4)](#-mcp-速览)
+[![Signed by](https://img.shields.io/badge/signed%20by-Merge-0ea5b7)](#-校验签名)
+[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%EF%B8%8F-ec4899)](#sponsor)
 [![License](https://img.shields.io/badge/license-proprietary-64748b)](LICENSE)
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md)
@@ -27,7 +28,7 @@
 
 移动端 H5 的 Bug，往往藏在 AI 编程助手最难触达的地方——**真机上的那个 WebView**。AIMWDebugger 正是为此而生。
 
-- 🧠 **为 Agent 而生。** 桌面端内置完整 MCP 服务：**22 个工具、3 个引导式 Prompt、6 个 Resource**（外加请求详情模板）。无需插件、无需云端、无需胶水脚本。
+- 🧠 **为 Agent 而生。** 桌面端内置完整 MCP 服务：**34 个工具（WebView/CDP + Android ADB 深度诊断）、3 个引导式 Prompt、7 个 Resource**。无需插件、无需云端、无需胶水脚本。
 - 👁 **真实感知。** 实时截图、带索引的可交互元素快照（`e1`、`e2`……）、DOM 文本/HTML、控制台日志、JS 异常堆栈，以及**带响应体的网络抓包**。
 - 👆 **真实交互。** 触摸点击、兼容 React/Vue 受控输入框的文本输入、按键、滑动、长按、导航与智能等待——全部通过 Chrome DevTools Protocol 下发到真机。
 - 🧰 **同时也是严肃的人类工作台。** 基于最新 chrome-devtools-frontend 的完整 DevTools 图形界面：Elements、Console、Network、Sources、Application、React DevTools 一应俱全。
@@ -51,6 +52,18 @@
 </p>
 
 <p align="center"><sub>首页（深色 / 浅色）· 主题与语言 · 配置引导 · 设备诊断 · 设置与 MCP —— 四个面板都在左下角停靠栏</sub></p>
+
+---
+
+## 🎬 演示视频
+
+<p align="center">
+  <a href="assets/demo/demo.mp4" title="观看完整 37 秒演示（MP4）">
+    <img src="assets/demo/demo.gif" width="92%" alt="AIMWDebugger 演示：连接真实 Android 设备，在内置 Chrome DevTools 中调试 H5 页面，并通过 MCP 让 Agent 点击操作页面" />
+  </a>
+</p>
+
+<p align="center"><sub>真实 Android 设备录屏 · 37 秒 · <a href="assets/demo/demo.mp4">观看完整 MP4</a> · <a href="assets/demo/poster.png">封面图</a></sub></p>
 
 ---
 
@@ -137,13 +150,13 @@ Agent 会自动执行 `list_devices` → `select_target` → `screenshot` → `s
 
 | | 数量 | 亮点 |
 | --- | --- | --- |
-| **工具 Tools** | 22 | 设备发现、截图、元素快照、点击/输入/滑动、JS 执行、Console、报错、网络及响应体、存储、原始 CDP |
+| **工具 Tools** | 34 | 设备发现、截图、元素快照、点击/输入/滑动、JS 执行、Console、报错、网络及响应体、存储、原始 CDP，外加 12 个 Android ADB 深度诊断工具 |
 | **提示 Prompts** | 3 | `debug_page`、`investigate_network_failure`、`reproduce_user_flow` |
-| **资源 Resources** | 6 + 1 模板 | `mobile://status`、`devices`、`page`、`errors`、`console`、`network`、`network/{requestId}` |
+| **资源 Resources** | 7 | `mobile://status`、`devices`、`page`、`errors`、`console`、`network`、`skill` |
 | **传输协议** | 3 | Streamable HTTP · HTTP + SSE · stdio 桥接 |
 
 <details>
-<summary><b>全部 22 个工具</b>（点击展开）</summary>
+<summary><b>全部 34 个工具</b>（点击展开）</summary>
 
 | 分类 | 工具 | 作用 |
 | --- | --- | --- |
@@ -169,6 +182,18 @@ Agent 会自动执行 `list_devices` → `select_target` → `screenshot` → `s
 | 存储 | `get_storage` | Cookie（含 HttpOnly）、localStorage、sessionStorage |
 | 存储 | `set_storage` | 设置 / 删除 localStorage、sessionStorage、Cookie |
 | 进阶 | `send_cdp` | 直接发送任意 Chrome DevTools Protocol 命令 |
+| Android / ADB | `adb_devices` | ADB 可见的 Android 设备列表（serial、状态、型号） |
+| Android / ADB | `adb_logcat` | 拉取 logcat 日志，可按 tag / 级别筛选——崩溃、ANR、WebView 日志 |
+| Android / ADB | `adb_packages` | 列出已安装应用包名（可按名称筛选） |
+| Android / ADB | `adb_processes` | 运行中的进程列表（PID、用户、CPU 与内存） |
+| Android / ADB | `adb_meminfo` | 设备内存概览（`dumpsys meminfo`） |
+| Android / ADB | `adb_top` | CPU 占用最高的进程（`top -n 1`） |
+| Android / ADB | `adb_activity` | 前台 Activity 与当前聚焦窗口 |
+| Android / ADB | `adb_network` | 网络连接、网卡与路由概览 |
+| Android / ADB | `adb_battery` | 电量与充电状态 |
+| Android / ADB | `adb_screencap` | 整机屏幕截图（整个屏幕，而非仅 WebView 页面） |
+| Android / ADB | `adb_touch` | 在设备上注入 tap / swipe / 文本 / keyevent |
+| Android / ADB | `adb_wm` | 屏幕尺寸与像素密度（`wm size` / `wm density`） |
 
 </details>
 
@@ -247,6 +272,17 @@ AIMWDebugger 是**闭源商业软件**，本仓库仅托管文档与发布二进
 - [更新日志](CHANGELOG.md)
 - [安全策略](SECURITY.md)
 - [参与贡献](CONTRIBUTING.md)
+
+---
+
+<a id="sponsor"></a>
+## ❤️ 捐赠支持
+
+<p align="center">
+  <a href="https://github.com/mergedao"><img src="assets/donate/sponsor.svg" width="460" alt="通过微信支付或支付宝赞助 AIMWDebugger" /></a>
+</p>
+
+AIMWDebugger 免费、本地优先，利用业余时间维护。如果它帮你省下了时间，欢迎通过 **微信支付** 或 **支付宝** 赞赏支持——赞赏码请联系 [@mergedao](https://github.com/mergedao) 获取。感谢你的支持！❤️
 
 ---
 

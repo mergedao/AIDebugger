@@ -10,10 +10,11 @@ An AI-native debugging workbench for iOS, Android, and H5 pages — with a compl
 Model Context Protocol server built in.
 
 [![Platform](https://img.shields.io/badge/platform-macOS%2012%2B%20%C2%B7%20Apple%20Silicon-0b0c1f?logo=apple&logoColor=white)](#-requirements)
-[![Release](https://img.shields.io/github/v/release/mergedao/AIMWDebugger?color=7c5cff&label=release)](https://github.com/mergedao/AIMWDebugger/releases)
-[![Downloads](https://img.shields.io/github/downloads/mergedao/AIMWDebugger/total?color=22d3ee&label=downloads)](https://github.com/mergedao/AIMWDebugger/releases)
-[![MCP](https://img.shields.io/badge/MCP-22%20tools%20%C2%B7%203%20prompts%20%C2%B7%206%20resources-7c5cff)](#-mcp-at-a-glance)
-[![Signed by](https://img.shields.io/badge/signed%20by-Merge-8b5cf6)](#-verify-the-signature)
+[![Release](https://img.shields.io/github/v/release/mergedao/AIMWDebugger?color=12b8d4&label=release)](https://github.com/mergedao/AIMWDebugger/releases)
+[![Downloads](https://img.shields.io/github/downloads/mergedao/AIMWDebugger/total?color=0ea5b7&label=downloads)](https://github.com/mergedao/AIMWDebugger/releases)
+[![MCP](https://img.shields.io/badge/MCP-34%20tools%20%C2%B7%203%20prompts%20%C2%B7%207%20resources-12b8d4)](#-mcp-at-a-glance)
+[![Signed by](https://img.shields.io/badge/signed%20by-Merge-0ea5b7)](#-verify-the-signature)
+[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%EF%B8%8F-ec4899)](#sponsor)
 [![License](https://img.shields.io/badge/license-proprietary-64748b)](LICENSE)
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
@@ -30,7 +31,7 @@ Mobile H5 bugs live in the last place your AI coding agent can reach: the **actu
 WebView on the actual phone**. AIMWDebugger fixes that.
 
 - 🧠 **Built for agents.** A complete MCP server is embedded in the desktop app —
-  22 tools, 3 guided prompts, and 6 resources (plus a request-detail template).
+  34 tools (WebView/CDP + ADB deep-diagnostics), 3 guided prompts, and 7 resources.
   No plugins, no cloud, no glue scripts.
 - 👁 **Real perception.** Live screenshots, indexed interactive-element snapshots
   (`e1`, `e2`, …), DOM text/HTML, console logs, JS stack traces, and network
@@ -64,6 +65,18 @@ WebView on the actual phone**. AIMWDebugger fixes that.
 </p>
 
 <p align="center"><sub>Home in dark / light · Theme &amp; language · Setup guide · Diagnostics · Settings &amp; MCP — the four panels live in the bottom-left dock</sub></p>
+
+---
+
+## 🎬 Demo
+
+<p align="center">
+  <a href="assets/demo/demo.mp4" title="Watch the full 37-second demo (MP4)">
+    <img src="assets/demo/demo.gif" width="92%" alt="AIMWDebugger demo — connect a real Android device, inspect its H5 page in live Chrome DevTools, and let an MCP agent tap through the page" />
+  </a>
+</p>
+
+<p align="center"><sub>Recorded on a real Android device · 37s · <a href="assets/demo/demo.mp4">Watch the full MP4</a> · <a href="assets/demo/poster.png">Poster</a></sub></p>
 
 ---
 
@@ -159,13 +172,13 @@ More client configs: [docs/MCP.md → Connect a client](docs/MCP.md#connect-a-cl
 
 | | Count | Highlights |
 | --- | --- | --- |
-| **Tools** | 22 | devices, screenshots, element snapshots, tap/type/swipe, JS eval, console, errors, network + bodies, storage, raw CDP |
+| **Tools** | 34 | devices, screenshots, element snapshots, tap/type/swipe, JS eval, console, errors, network + bodies, storage, raw CDP, plus 12 Android ADB deep-diagnostics tools |
 | **Prompts** | 3 | `debug_page`, `investigate_network_failure`, `reproduce_user_flow` |
-| **Resources** | 6 + 1 template | `mobile://status`, `devices`, `page`, `errors`, `console`, `network`, `network/{requestId}` |
+| **Resources** | 7 | `mobile://status`, `devices`, `page`, `errors`, `console`, `network`, `skill` |
 | **Transports** | 3 | Streamable HTTP · HTTP + SSE · stdio bridge |
 
 <details>
-<summary><b>All 22 tools</b> (click to expand)</summary>
+<summary><b>All 34 tools</b> (click to expand)</summary>
 
 | Category | Tool | What it does |
 | --- | --- | --- |
@@ -191,6 +204,18 @@ More client configs: [docs/MCP.md → Connect a client](docs/MCP.md#connect-a-cl
 | Storage | `get_storage` | Cookies (incl. HttpOnly), localStorage, sessionStorage |
 | Storage | `set_storage` | Set / delete localStorage, sessionStorage, or cookie |
 | Power | `send_cdp` | Raw Chrome DevTools Protocol command escape hatch |
+| Android / ADB | `adb_devices` | Android devices visible to ADB (serial, state, model) |
+| Android / ADB | `adb_logcat` | Recent logcat output with tag/level filters — crashes, ANR, WebView console |
+| Android / ADB | `adb_packages` | Installed packages (optionally filtered) |
+| Android / ADB | `adb_processes` | Running processes with PID, user, CPU and memory |
+| Android / ADB | `adb_meminfo` | Device memory summary (`dumpsys meminfo`) |
+| Android / ADB | `adb_top` | Top CPU-consuming processes (`top -n 1`) |
+| Android / ADB | `adb_activity` | Foreground activity and focused window |
+| Android / ADB | `adb_network` | Network connectivity, interfaces and routes |
+| Android / ADB | `adb_battery` | Battery level and charging state |
+| Android / ADB | `adb_screencap` | Full device screen capture (whole display, not just the WebView) |
+| Android / ADB | `adb_touch` | Inject tap / swipe / text / keyevent on the device |
+| Android / ADB | `adb_wm` | Display size and density (`wm size` / `wm density`) |
 
 </details>
 
@@ -273,6 +298,19 @@ More → **[docs/FAQ.md](docs/FAQ.md)**
 - [Changelog](CHANGELOG.md)
 - [Security policy](SECURITY.md)
 - [Contributing](CONTRIBUTING.md)
+
+---
+
+<a id="sponsor"></a>
+## ❤️ Sponsor
+
+<p align="center">
+  <a href="https://github.com/mergedao"><img src="assets/donate/sponsor.svg" width="460" alt="Sponsor AIMWDebugger via WeChat Pay or Alipay" /></a>
+</p>
+
+AIMWDebugger is free, local-first, and built in my spare time. If it saves you time,
+you can support ongoing development via **WeChat Pay** or **Alipay** — reach out to
+[@mergedao](https://github.com/mergedao) for the sponsor QR code. Thank you! ❤️
 
 ---
 
