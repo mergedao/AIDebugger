@@ -20,6 +20,9 @@ First public release. 🎉
 - Bundled the latest `chrome-devtools-frontend` build (v1.0.1780921) with native
   embedding support, bringing the modern DevTools architecture and fixing
   Performance / Recorder compatibility with the Electron 41 (Chromium 146) backend.
+  All dynamically imported CodeMirror language chunks ship with the app, so the
+  **Application** panel loads its resource tree, Local/Session Storage, cookies
+  and other storage data correctly.
 - Live device screenshots, interactive DOM snapshots, and human-like touch, mouse,
   and keyboard input.
 - New AIDebugger visual identity: custom app icon (PNG / ICNS / ICO / SVG) and the
