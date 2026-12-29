@@ -273,6 +273,7 @@ AIMWDebugger は**プロプライエタリ（クローズドソース）**ソフ
 - [変更履歴](CHANGELOG.md)
 - [セキュリティポリシー](SECURITY.md)
 - [コントリビューション](CONTRIBUTING.md)
+- [行動規範](CODE_OF_CONDUCT.md)
 
 ---
 

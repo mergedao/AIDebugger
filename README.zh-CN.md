@@ -273,6 +273,7 @@ AIMWDebugger 是**闭源商业软件**，本仓库仅托管文档与发布二进
 - [更新日志](CHANGELOG.md)
 - [安全策略](SECURITY.md)
 - [参与贡献](CONTRIBUTING.md)
+- [行为准则](CODE_OF_CONDUCT.md)
 
 ---
 

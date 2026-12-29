@@ -299,6 +299,7 @@ More → **[docs/FAQ.md](docs/FAQ.md)**
 - [Changelog](CHANGELOG.md)
 - [Security policy](SECURITY.md)
 - [Contributing](CONTRIBUTING.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
 
 ---
 
