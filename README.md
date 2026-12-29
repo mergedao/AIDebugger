@@ -304,13 +304,31 @@ More → **[docs/FAQ.md](docs/FAQ.md)**
 <a id="sponsor"></a>
 ## ❤️ Sponsor
 
-<p align="center">
-  <a href="https://github.com/mergedao"><img src="assets/donate/sponsor.svg" width="460" alt="Sponsor AIMWDebugger via WeChat Pay or Alipay" /></a>
-</p>
+AIMWDebugger is free, local-first, and built in my spare time. If it saves you time, scan any QR code below to support ongoing development — thank you! ❤️
 
-AIMWDebugger is free, local-first, and built in my spare time. If it saves you time,
-you can support ongoing development via **WeChat Pay** or **Alipay** — reach out to
-[@mergedao](https://github.com/mergedao) for the sponsor QR code. Thank you! ❤️
+<table align="center">
+  <tr>
+    <td align="center" width="25%">
+      <img src="assets/donate/wechat.png" width="150" alt="WeChat Pay QR code" /><br/>
+      <sub><b>WeChat Pay</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="assets/donate/alipay.png" width="150" alt="Alipay QR code" /><br/>
+      <sub><b>Alipay</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="assets/donate/bmc.png" width="150" alt="Buy Me a Coffee QR code" /><br/>
+      <sub><b>Buy Me a Coffee</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="assets/donate/crypto.png" width="150" alt="Crypto address QR code" /><br/>
+      <sub><b>Crypto</b></sub>
+    </td>
+  </tr>
+</table>
+
+- ☕ **Buy Me a Coffee:** [buymeacoffee.com/merge](https://buymeacoffee.com/merge)
+- 💎 **Crypto (EVM):** `0x77e9a18347f493abbc730f026ac4ea4dc4e7a04b`
 
 ---
 

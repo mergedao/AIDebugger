@@ -278,11 +278,31 @@ AIMWDebugger 是**闭源商业软件**，本仓库仅托管文档与发布二进
 <a id="sponsor"></a>
 ## ❤️ 捐赠支持
 
-<p align="center">
-  <a href="https://github.com/mergedao"><img src="assets/donate/sponsor.svg" width="460" alt="通过微信支付或支付宝赞助 AIMWDebugger" /></a>
-</p>
+AIMWDebugger 免费、本地优先，利用业余时间维护。如果它帮你省下了时间，欢迎扫描下方任意二维码支持项目持续更新，感谢你的支持！❤️
 
-AIMWDebugger 免费、本地优先，利用业余时间维护。如果它帮你省下了时间，欢迎通过 **微信支付** 或 **支付宝** 赞赏支持——赞赏码请联系 [@mergedao](https://github.com/mergedao) 获取。感谢你的支持！❤️
+<table align="center">
+  <tr>
+    <td align="center" width="25%">
+      <img src="assets/donate/wechat.png" width="150" alt="微信支付收款码" /><br/>
+      <sub><b>微信支付</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="assets/donate/alipay.png" width="150" alt="支付宝收款码" /><br/>
+      <sub><b>支付宝</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="assets/donate/bmc.png" width="150" alt="Buy Me a Coffee 二维码" /><br/>
+      <sub><b>Buy Me a Coffee</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="assets/donate/crypto.png" width="150" alt="加密货币地址二维码" /><br/>
+      <sub><b>加密货币</b></sub>
+    </td>
+  </tr>
+</table>
+
+- ☕ **Buy Me a Coffee：** [buymeacoffee.com/merge](https://buymeacoffee.com/merge)
+- 💎 **加密货币（EVM）：** `0x77e9a18347f493abbc730f026ac4ea4dc4e7a04b`
 
 ---
 

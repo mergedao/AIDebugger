@@ -278,11 +278,31 @@ AIMWDebugger は**プロプライエタリ（クローズドソース）**ソフ
 <a id="sponsor"></a>
 ## ❤️ スポンサー
 
-<p align="center">
-  <a href="https://github.com/mergedao"><img src="assets/donate/sponsor.svg" width="460" alt="WeChat Pay または Alipay で AIMWDebugger を支援" /></a>
-</p>
+AIMWDebugger は無料・ローカルファーストで、個人の時間で開発しています。役に立ったと感じていただけたら、下の QR コードから開発を支援していただけると嬉しいです。ありがとうございます！❤️
 
-AIMWDebugger は無料・ローカルファーストで、個人の時間で開発しています。役に立ったと感じていただけたら、**WeChat Pay** または **Alipay** でのご支援を歓迎します。QR コードは [@mergedao](https://github.com/mergedao) までお問い合わせください。ありがとうございます！❤️
+<table align="center">
+  <tr>
+    <td align="center" width="25%">
+      <img src="assets/donate/wechat.png" width="150" alt="WeChat Pay の QR コード" /><br/>
+      <sub><b>WeChat Pay</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="assets/donate/alipay.png" width="150" alt="Alipay の QR コード" /><br/>
+      <sub><b>Alipay</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="assets/donate/bmc.png" width="150" alt="Buy Me a Coffee の QR コード" /><br/>
+      <sub><b>Buy Me a Coffee</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="assets/donate/crypto.png" width="150" alt="暗号資産アドレスの QR コード" /><br/>
+      <sub><b>暗号資産</b></sub>
+    </td>
+  </tr>
+</table>
+
+- ☕ **Buy Me a Coffee:** [buymeacoffee.com/merge](https://buymeacoffee.com/merge)
+- 💎 **暗号資産（EVM）:** `0x77e9a18347f493abbc730f026ac4ea4dc4e7a04b`
 
 ---
 
