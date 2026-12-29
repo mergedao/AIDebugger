@@ -23,7 +23,7 @@ We will credit reporters in the release notes unless you prefer to stay anonymou
 
 ## Security model & hardening notes
 
-AIDebugger is a local developer tool. Understanding its trust boundary helps you use
+AIMWDebugger is a local developer tool. Understanding its trust boundary helps you use
 it safely:
 
 - **The embedded MCP server binds to `127.0.0.1` only.** It is not reachable from your
@@ -43,6 +43,6 @@ it safely:
 
 ## Scope
 
-In scope: vulnerabilities in the AIDebugger app, its embedded MCP server, the stdio
+In scope: vulnerabilities in the AIMWDebugger app, its embedded MCP server, the stdio
 bridge, and the distributed DMG. Out of scope: issues in third-party MCP clients,
 browsers, or devices; attacks that require an already-compromised local machine.

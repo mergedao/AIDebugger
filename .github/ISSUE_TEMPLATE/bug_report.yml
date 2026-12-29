@@ -1,16 +1,16 @@
 name: 🐛 Bug report
-description: Something in AIDebugger or its MCP server is not working as expected
+description: Something in AIMWDebugger or its MCP server is not working as expected
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
         Thanks for reporting! Please **do not** include sensitive data (tokens, cookies, private URLs).
-        For security issues, see [SECURITY.md](https://github.com/mergedao/AIDebugger/blob/main/SECURITY.md) instead.
+        For security issues, see [SECURITY.md](https://github.com/mergedao/AIMWDebugger/blob/main/SECURITY.md) instead.
   - type: input
     id: version
     attributes:
-      label: AIDebugger version
+      label: AIMWDebugger version
       placeholder: "1.0.0"
     validations:
       required: true

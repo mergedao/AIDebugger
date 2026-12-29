@@ -1,1 +1,1 @@
-7d26894d4acdfdd2a39ce00ed4165d616c1c2165bf85cbe99efe230e934ca073  AIDebugger-1.0.0-arm64.dmg
+12567803e274526b62744f2f1b6b38a49e1c8473666eeb7bb75ddaa3a6ca601c  AIMWDebugger-1.0.0-arm64.dmg

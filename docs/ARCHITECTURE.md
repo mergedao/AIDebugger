@@ -1,6 +1,6 @@
 # Architecture
 
-AIDebugger is a native macOS desktop workbench that turns real device WebViews into
+AIMWDebugger is a native macOS desktop workbench that turns real device WebViews into
 something an AI agent can see, touch, and debug. This page explains how the pieces fit
 together. (The project is binary-only; this is a conceptual overview, not source.)
 
@@ -12,7 +12,7 @@ together. (The project is binary-only; this is a conceptual overview, not source
                 │ Streamable HTTP (/mcp)       │ HTTP + SSE (/sse)  or  stdio bridge
                 ▼                              ▼
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│                         AIDebugger (macOS, Electron)                         │
+│                         AIMWDebugger (macOS, Electron)                         │
 │                                                                              │
 │  ┌────────────────────────┐   ┌────────────────────────────────────────────┐
 │  │  Embedded MCP Server   │◄──┤  Desktop UI (DevTools-powered workbench)   │
@@ -71,14 +71,14 @@ events into in-memory ring buffers for console, errors, and network capture.
 
 ### 4. Stdio bridge
 
-`mcp-stdio-bridge.mjs` (bundled at `AIDebugger.app/Contents/Resources/`) is a ~60-line
+`mcp-stdio-bridge.mjs` (bundled at `AIMWDebugger.app/Contents/Resources/`) is a ~60-line
 dependency-free proxy that forwards newline-delimited JSON-RPC from stdin to the local
 Streamable HTTP endpoint and writes responses back to stdout. Use it for clients that
 cannot speak HTTP.
 
 ## Design principles
 
-- **The real device is the source of truth.** No simulators or mocks — AIDebugger
+- **The real device is the source of truth.** No simulators or mocks — AIMWDebugger
   drives the actual WebView on the actual phone, including touch gestures.
 - **One session, two users.** The human DevTools UI and the AI agent share the same
   attached target without fighting over CDP IDs.

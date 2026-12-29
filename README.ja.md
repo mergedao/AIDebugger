@@ -1,31 +1,31 @@
 <div align="center">
 
-<img src="assets/icon-1024.png" width="128" height="128" alt="AIDebugger アイコン" />
+<img src="assets/icon-1024.png" width="128" height="128" alt="AIMWDebugger アイコン" />
 
-# AIDebugger
+# AIMWDebugger
 
-**AI エージェントに、実機モバイル WebView を見て、触る「目」と「手」を。**
+**AI Mobile Web Debugger。** AI エージェントに、実機モバイル WebView を見て、触る「目」と「手」を。
 
 iOS / Android / H5 ページのための AI ネイティブなデバッグワークベンチ。完全な Model Context Protocol サーバーを内蔵しています。
 
 [![Platform](https://img.shields.io/badge/platform-macOS%2012%2B%20%C2%B7%20Apple%20Silicon-0b0c1f?logo=apple&logoColor=white)](#-動作環境)
-[![Release](https://img.shields.io/github/v/release/mergedao/AIDebugger?color=7c5cff&label=release)](https://github.com/mergedao/AIDebugger/releases)
-[![Downloads](https://img.shields.io/github/downloads/mergedao/AIDebugger/total?color=22d3ee&label=downloads)](https://github.com/mergedao/AIDebugger/releases)
+[![Release](https://img.shields.io/github/v/release/mergedao/AIMWDebugger?color=7c5cff&label=release)](https://github.com/mergedao/AIMWDebugger/releases)
+[![Downloads](https://img.shields.io/github/downloads/mergedao/AIMWDebugger/total?color=22d3ee&label=downloads)](https://github.com/mergedao/AIMWDebugger/releases)
 [![MCP](https://img.shields.io/badge/MCP-22%20tools%20%C2%B7%203%20prompts%20%C2%B7%206%20resources-7c5cff)](#-mcp-概要)
 [![Signed by](https://img.shields.io/badge/signed%20by-Merge-8b5cf6)](#-署名の検証)
 [![License](https://img.shields.io/badge/license-proprietary-64748b)](LICENSE)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **日本語**
 
-<img src="assets/banner.png" alt="AIDebugger — 実機モバイル WebView のための AI デバッガー" width="100%" />
+<img src="assets/banner.png" alt="AIMWDebugger — AI Mobile Web Debugger for real mobile WebViews" width="100%" />
 
 </div>
 
 ---
 
-## ✨ なぜ AIDebugger なのか？
+## ✨ なぜ AIMWDebugger なのか？
 
-モバイル H5 のバグは、AI コーディングエージェントが最も届きにくい場所に潜んでいます——**実機の上の本物の WebView** です。AIDebugger はそこを解決します。
+モバイル H5 のバグは、AI コーディングエージェントが最も届きにくい場所に潜んでいます——**実機の上の本物の WebView** です。AIMWDebugger はそこを解決します。
 
 - 🧠 **エージェントのために設計。** デスクトップアプリに完全な MCP サーバーを内蔵：**22 ツール・3 プロンプト・6 リソース**（＋リクエスト詳細テンプレート）。プラグインもクラウドも接着スクリプトも不要。
 - 👁 **本物の知覚。** ライブスクリーンショット、インデックス付きの操作可能要素スナップショット（`e1`, `e2`, …）、DOM テキスト / HTML、コンソールログ、JS 例外スタック、そして**デコード済みレスポンスボディ付き**のネットワークキャプチャ。
@@ -40,8 +40,8 @@ iOS / Android / H5 ページのための AI ネイティブなデバッグワー
 ## 📸 スクリーンショット
 
 <p align="center">
-  <img src="assets/screenshots/home-dark.png" width="49%" alt="AIDebugger ホーム（ダーク）：コンパクトで中央揃えの MCP ダッシュボードとデバイス状態" />
-  <img src="assets/screenshots/home-light.png" width="49%" alt="ライトテーマの AIDebugger ホーム" />
+  <img src="assets/screenshots/home-dark.png" width="49%" alt="AIMWDebugger ホーム（ダーク）：コンパクトで中央揃えの MCP ダッシュボードとデバイス状態" />
+  <img src="assets/screenshots/home-light.png" width="49%" alt="ライトテーマの AIMWDebugger ホーム" />
 </p>
 <p align="center">
   <img src="assets/screenshots/appearance-dark.png" width="24%" alt="テーマと言語パネル" />
@@ -56,13 +56,13 @@ iOS / Android / H5 ページのための AI ネイティブなデバッグワー
 
 ## 🚀 クイックスタート
 
-1. [**Releases**](https://github.com/mergedao/AIDebugger/releases/latest) から `AIDebugger-1.0.0-arm64.dmg` を**ダウンロード**。
-2. **インストール**：DMG を開き、**AIDebugger** を **Applications** へドラッグ。
+1. [**Releases**](https://github.com/mergedao/AIMWDebugger/releases/latest) から `AIMWDebugger-1.0.0-arm64.dmg` を**ダウンロード**。
+2. **インストール**：DMG を開き、**AIMWDebugger** を **Applications** へドラッグ。
 3. **初回起動**：右クリック → **開く**（*Merge* 署名済みですが Apple の公証は受けていません）、または次を実行：
 
    ```bash
-   xattr -cr /Applications/AIDebugger.app
-   open /Applications/AIDebugger.app
+   xattr -cr /Applications/AIMWDebugger.app
+   open /Applications/AIMWDebugger.app
    ```
 
 4. **スマートフォンを接続**：Android は USB デバッグ、iOS は Web インスペクタを有効にし、H5 ページを開いてサイドバーで選択します。
@@ -81,7 +81,7 @@ iOS / Android / H5 ページのための AI ネイティブなデバッグワー
 **Claude Code**
 
 ```bash
-claude mcp add --transport http aidebugger http://127.0.0.1:47920/mcp
+claude mcp add --transport http aimwdebugger http://127.0.0.1:47920/mcp
 ```
 
 **Cursor** — `~/.cursor/mcp.json`（またはプロジェクトの `.cursor/mcp.json`）：
@@ -89,7 +89,7 @@ claude mcp add --transport http aidebugger http://127.0.0.1:47920/mcp
 ```json
 {
   "mcpServers": {
-    "aidebugger": {
+    "aimwdebugger": {
       "url": "http://127.0.0.1:47920/mcp"
     }
   }
@@ -99,7 +99,7 @@ claude mcp add --transport http aidebugger http://127.0.0.1:47920/mcp
 **Codex** — `~/.codex/config.toml`：
 
 ```toml
-[mcp_servers.aidebugger]
+[mcp_servers.aimwdebugger]
 url = "http://127.0.0.1:47920/mcp"
 ```
 
@@ -110,10 +110,10 @@ url = "http://127.0.0.1:47920/mcp"
 ```json
 {
   "mcpServers": {
-    "aidebugger": {
+    "aimwdebugger": {
       "command": "node",
       "args": [
-        "/Applications/AIDebugger.app/Contents/Resources/mcp-stdio-bridge.mjs",
+        "/Applications/AIMWDebugger.app/Contents/Resources/mcp-stdio-bridge.mjs",
         "http://127.0.0.1:47920/mcp"
       ]
     }
@@ -182,7 +182,7 @@ url = "http://127.0.0.1:47920/mcp"
 AI エージェント（MCP クライアント）
       │  Streamable HTTP · SSE · stdio ブリッジ
       ▼
-AIDebugger デスクトップアプリ
+AIMWDebugger デスクトップアプリ
   ├─ 内蔵 MCP サーバー（127.0.0.1:47920、依存ゼロ）
   └─ デバイスアダプター ── USB / ローカルネットワーク ──► iOS · Android · Safari · Chrome
 ```
@@ -212,15 +212,15 @@ AIDebugger デスクトップアプリ
 すべてのリリースは **Merge** の ID（`CN=Merge, O=Merge`）で署名されています：
 
 ```bash
-codesign -dv /Applications/AIDebugger.app 2>&1 | grep -E 'Identifier|Authority'
-# Identifier=dev.merge.aidebugger
+codesign -dv /Applications/AIMWDebugger.app 2>&1 | grep -E 'Identifier|Authority'
+# Identifier=dev.merge.aimwdebugger
 # Authority=Merge
 
-codesign --verify --deep --strict /Applications/AIDebugger.app && echo "signature OK"
-shasum -a 256 ~/Downloads/AIDebugger-1.0.0-arm64.dmg   # SHA256SUMS.txt と比較
+codesign --verify --deep --strict /Applications/AIMWDebugger.app && echo "signature OK"
+shasum -a 256 ~/Downloads/AIMWDebugger-1.0.0-arm64.dmg   # SHA256SUMS.txt と比較
 ```
 
-AIDebugger は**プロプライエタリ（クローズドソース）**ソフトウェアです。本リポジトリはドキュメントとリリースバイナリのみを公開しています。[LICENSE](LICENSE) / [SECURITY.md](SECURITY.md) を参照してください。
+AIMWDebugger は**プロプライエタリ（クローズドソース）**ソフトウェアです。本リポジトリはドキュメントとリリースバイナリのみを公開しています。[LICENSE](LICENSE) / [SECURITY.md](SECURITY.md) を参照してください。
 
 ---
 
@@ -228,7 +228,7 @@ AIDebugger は**プロプライエタリ（クローズドソース）**ソフ�
 
 | 症状 | 対処 |
 | --- | --- |
-| 「アプリが壊れているため開けません」 | 右クリック → 開く、または `xattr -cr /Applications/AIDebugger.app` |
+| 「アプリが壊れているため開けません」 | 右クリック → 開く、または `xattr -cr /Applications/AIMWDebugger.app` |
 | Android にデバッグ可能なアプリがない | `adb devices` を確認、RSA 許可を承認、WebView を前面へ |
 | iPhone が表示されない | このコンピュータを信頼、Web インスペクタを有効化、アプリを再起動 |
 | ポート 47920 が使用中 | **設定 & MCP**（左下ドック、または `⌘,`）でポートを変更 |
@@ -254,7 +254,7 @@ AIDebugger は**プロプライエタリ（クローズドソース）**ソフ�
 
 Copyright © 2026 **Merge**. All rights reserved.
 
-AIDebugger はバイナリのみで配布されるプロプライエタリソフトウェアであり、ソースコードは提供されません。詳細は [LICENSE](LICENSE) をご覧ください。
+AIMWDebugger はバイナリのみで配布されるプロプライエタリソフトウェアであり、ソースコードは提供されません。詳細は [LICENSE](LICENSE) をご覧ください。
 
 <div align="center">
   <sub><b>Merge</b> が 💜 を込めて制作 —— エージェントにリアルなモバイル Web を見せよう。</sub>

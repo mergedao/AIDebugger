@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to AIDebugger are documented in this file.
+All notable changes to AIMWDebugger are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -11,6 +11,7 @@ First public release. 🎉
 
 ### Desktop app
 
+- Named **AIMWDebugger — AI Mobile Web Debugger** (bundle id `dev.merge.aimwdebugger`).
 - Native macOS workbench (Apple Silicon, macOS 12+) for debugging real iOS and
   Android WebViews, browser pages, and in-app H5 / Hybrid / mini-program pages.
 - Real-time device discovery: USB iOS devices, Android devices via ADB, and desktop
@@ -25,7 +26,7 @@ First public release. 🎉
   and other storage data correctly.
 - Live device screenshots, interactive DOM snapshots, and human-like touch, mouse,
   and keyboard input.
-- New AIDebugger visual identity: custom app icon (PNG / ICNS / ICO / SVG) and the
+- New AIMWDebugger visual identity: custom app icon (PNG / ICNS / ICO / SVG) and the
   **Cyan** theme (light / dark / follow system) on the same warm-neutral surface
   palette as the internal build, with a cyan accent.
 - Redesigned interface: a compact, centered home with the MCP dashboard and device
@@ -66,4 +67,4 @@ First public release. 🎉
 - Guides: [Install](docs/INSTALL.md), [MCP reference](docs/MCP.md),
   [Architecture](docs/ARCHITECTURE.md), [FAQ & troubleshooting](docs/FAQ.md).
 
-[1.0.0]: https://github.com/mergedao/AIDebugger/releases/tag/v1.0.0
+[1.0.0]: https://github.com/mergedao/AIMWDebugger/releases/tag/v1.0.0

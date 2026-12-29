@@ -1,13 +1,13 @@
 # MCP Reference
 
-AIDebugger embeds a complete [Model Context Protocol](https://modelcontextprotocol.io)
+AIMWDebugger embeds a complete [Model Context Protocol](https://modelcontextprotocol.io)
 server that bridges AI agents to real mobile WebViews. Everything is local and
 zero-dependency — it is built into the desktop app.
 
 - **Default endpoint:** `http://127.0.0.1:47920/mcp`
 - **Protocol:** MCP JSON-RPC 2.0 over Streamable HTTP, legacy HTTP + SSE, or stdio via the bundled bridge
 - **Capabilities:** `tools` (22), `prompts` (3), `resources` (6 + 1 template)
-- **Server name:** `AIDebugger Mobile DevTools MCP`
+- **Server name:** `AIMWDebugger Mobile DevTools MCP`
 
 ## Transports
 
@@ -15,7 +15,7 @@ zero-dependency — it is built into the desktop app.
 | --- | --- | --- |
 | **Streamable HTTP** (recommended) | `POST/GET/DELETE http://127.0.0.1:47920/mcp` | Claude Code, Cursor, Codex, Windsurf, modern clients |
 | **HTTP + SSE** (legacy) | `GET /sse` → `POST /messages?sessionId=…` | Older MCP clients that only speak SSE |
-| **stdio bridge** | `node /Applications/AIDebugger.app/Contents/Resources/mcp-stdio-bridge.mjs` | stdio-only clients (Claude Desktop, etc.) |
+| **stdio bridge** | `node /Applications/AIMWDebugger.app/Contents/Resources/mcp-stdio-bridge.mjs` | stdio-only clients (Claude Desktop, etc.) |
 | **Health / status** | `GET http://127.0.0.1:47920/health` | Monitoring, scripts |
 
 The port can be changed in **Settings & MCP** (bottom-left dock, or `⌘,`; valid range 1024–65535).
@@ -26,7 +26,7 @@ The server only binds to `127.0.0.1`.
 ### Claude Code
 
 ```bash
-claude mcp add --transport http aidebugger http://127.0.0.1:47920/mcp
+claude mcp add --transport http aimwdebugger http://127.0.0.1:47920/mcp
 ```
 
 ### Cursor
@@ -36,7 +36,7 @@ claude mcp add --transport http aidebugger http://127.0.0.1:47920/mcp
 ```json
 {
   "mcpServers": {
-    "aidebugger": {
+    "aimwdebugger": {
       "url": "http://127.0.0.1:47920/mcp"
     }
   }
@@ -48,7 +48,7 @@ claude mcp add --transport http aidebugger http://127.0.0.1:47920/mcp
 `~/.codex/config.toml`:
 
 ```toml
-[mcp_servers.aidebugger]
+[mcp_servers.aimwdebugger]
 url = "http://127.0.0.1:47920/mcp"
 ```
 
@@ -57,7 +57,7 @@ url = "http://127.0.0.1:47920/mcp"
 ```json
 {
   "mcpServers": {
-    "aidebugger": {
+    "aimwdebugger": {
       "url": "http://127.0.0.1:47920/mcp"
     }
   }
@@ -69,7 +69,7 @@ url = "http://127.0.0.1:47920/mcp"
 ```json
 {
   "mcpServers": {
-    "aidebugger": {
+    "aimwdebugger": {
       "url": "http://127.0.0.1:47920/sse"
     }
   }
@@ -81,10 +81,10 @@ url = "http://127.0.0.1:47920/mcp"
 ```json
 {
   "mcpServers": {
-    "aidebugger": {
+    "aimwdebugger": {
       "command": "node",
       "args": [
-        "/Applications/AIDebugger.app/Contents/Resources/mcp-stdio-bridge.mjs",
+        "/Applications/AIMWDebugger.app/Contents/Resources/mcp-stdio-bridge.mjs",
         "http://127.0.0.1:47920/mcp"
       ]
     }

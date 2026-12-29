@@ -1,6 +1,6 @@
 <!--
-Thanks for contributing to AIDebugger!
-Reminder: AIDebugger is closed-source. Please do not submit decompiled or
+Thanks for contributing to AIMWDebugger!
+Reminder: AIMWDebugger is closed-source. Please do not submit decompiled or
 reconstructed source code. Doc fixes and asset improvements are welcome.
 -->
 

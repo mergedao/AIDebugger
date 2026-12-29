@@ -42,8 +42,8 @@
   <image x="118" y="188" width="264" height="264" xlink:href="icon.svg"/>
 
   <!-- text block -->
-  <text x="444" y="286" font-family="'SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="106" font-weight="800" letter-spacing="-2.5" fill="url(#bText)">AIDebugger</text>
-  <text x="448" y="348" font-family="'SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="31" font-weight="500" fill="#cbd5e1">AI-native debugging for real mobile WebViews</text>
+  <text x="444" y="286" font-family="'SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="97" font-weight="800" letter-spacing="-2.5" fill="url(#bText)">AIMWDebugger</text>
+  <text x="448" y="348" font-family="'SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="30" font-weight="500" fill="#cbd5e1">AI Mobile Web Debugger for real mobile WebViews</text>
   <text x="448" y="392" font-family="'SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#8b93b0">Connect Claude Code · Cursor · Codex · any MCP agent to iOS &amp; Android H5.</text>
 
   <!-- pills -->

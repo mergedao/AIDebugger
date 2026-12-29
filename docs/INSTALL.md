@@ -1,6 +1,6 @@
-# Installing AIDebugger
+# Installing AIMWDebugger
 
-AIDebugger ships as a signed macOS disk image (`AIDebugger-<version>-arm64.dmg`).
+AIMWDebugger ships as a signed macOS disk image (`AIMWDebugger-<version>-arm64.dmg`).
 
 ## Requirements
 
@@ -12,44 +12,44 @@ AIDebugger ships as a signed macOS disk image (`AIDebugger-<version>-arm64.dmg`)
 | iOS devices | USB connection; Web Inspector enabled in **Settings → Safari → Advanced** |
 | AI agents | Any MCP-capable client (Claude Code, Cursor, Codex, Windsurf, Cline, Zed, …) |
 
-> An internet connection is only needed to download the DMG. AIDebugger works fully
+> An internet connection is only needed to download the DMG. AIMWDebugger works fully
 > offline; the MCP server listens on `127.0.0.1`.
 
 ## 1. Download
 
-Get the latest DMG from the [Releases](https://github.com/mergedao/AIDebugger/releases)
+Get the latest DMG from the [Releases](https://github.com/mergedao/AIMWDebugger/releases)
 page, and optionally verify its checksum:
 
 ```bash
-shasum -a 256 ~/Downloads/AIDebugger-1.0.0-arm64.dmg
+shasum -a 256 ~/Downloads/AIMWDebugger-1.0.0-arm64.dmg
 ```
 
 Compare the output with the `SHA256SUMS.txt` published with the release.
 
 ## 2. Install
 
-Open the DMG and drag **AIDebugger** into **Applications**.
+Open the DMG and drag **AIMWDebugger** into **Applications**.
 
 ## 3. First launch (Gatekeeper)
 
-AIDebugger is signed with the **Merge** identity (`CN=Merge, O=Merge`) but is not
+AIMWDebugger is signed with the **Merge** identity (`CN=Merge, O=Merge`) but is not
 notarized with Apple, so macOS Gatekeeper will warn on first launch. Choose **one**:
 
-- **Finder:** right-click (or Control-click) **AIDebugger.app** → **Open** → **Open**.
+- **Finder:** right-click (or Control-click) **AIMWDebugger.app** → **Open** → **Open**.
 - **Terminal:**
 
   ```bash
-  xattr -cr /Applications/AIDebugger.app
-  open /Applications/AIDebugger.app
+  xattr -cr /Applications/AIMWDebugger.app
+  open /Applications/AIMWDebugger.app
   ```
 
 Verify the signature yourself at any time:
 
 ```bash
-codesign -dv /Applications/AIDebugger.app 2>&1 | grep -E 'Identifier|Authority'
-# Identifier=dev.merge.aidebugger
+codesign -dv /Applications/AIMWDebugger.app 2>&1 | grep -E 'Identifier|Authority'
+# Identifier=dev.merge.aimwdebugger
 # Authority=Merge
-codesign --verify --deep --strict /Applications/AIDebugger.app && echo "OK"
+codesign --verify --deep --strict /Applications/AIMWDebugger.app && echo "OK"
 ```
 
 ## 4. Connect a device
@@ -62,7 +62,7 @@ codesign --verify --deep --strict /Applications/AIDebugger.app && echo "OK"
   **Settings & MCP** (bottom-left dock, or `⌘,`) → **Desktop Safari**, and add
   network targets such as `localhost:9222` if needed.
 
-Open your app's WebView / H5 page on the phone. AIDebugger's sidebar will list the
+Open your app's WebView / H5 page on the phone. AIMWDebugger's sidebar will list the
 device and its debuggable apps and pages. Click a page to start inspecting.
 
 ## 5. Turn on the MCP server (on by default)
@@ -87,9 +87,9 @@ configuration for Claude Code, Cursor, Codex, Claude Desktop, and generic client
 
 ## Uninstall
 
-1. Stop AIDebugger and quit it.
-2. Delete `/Applications/AIDebugger.app`.
-3. Optionally delete its local data: `rm -rf ~/Library/Application\ Support/AIDebugger`.
+1. Stop AIMWDebugger and quit it.
+2. Delete `/Applications/AIMWDebugger.app`.
+3. Optionally delete its local data: `rm -rf ~/Library/Application\ Support/AIMWDebugger`.
 
 ## Troubleshooting
 

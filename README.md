@@ -1,33 +1,33 @@
 <div align="center">
 
-<img src="assets/icon-1024.png" width="128" height="128" alt="AIDebugger icon" />
+<img src="assets/icon-1024.png" width="128" height="128" alt="AIMWDebugger icon" />
 
-# AIDebugger
+# AIMWDebugger
 
-**Give your AI agent eyes and hands on real mobile WebViews.**
+**AI Mobile Web Debugger.** Give your AI agent eyes and hands on real mobile WebViews.
 
 An AI-native debugging workbench for iOS, Android, and H5 pages — with a complete
 Model Context Protocol server built in.
 
 [![Platform](https://img.shields.io/badge/platform-macOS%2012%2B%20%C2%B7%20Apple%20Silicon-0b0c1f?logo=apple&logoColor=white)](#-requirements)
-[![Release](https://img.shields.io/github/v/release/mergedao/AIDebugger?color=7c5cff&label=release)](https://github.com/mergedao/AIDebugger/releases)
-[![Downloads](https://img.shields.io/github/downloads/mergedao/AIDebugger/total?color=22d3ee&label=downloads)](https://github.com/mergedao/AIDebugger/releases)
+[![Release](https://img.shields.io/github/v/release/mergedao/AIMWDebugger?color=7c5cff&label=release)](https://github.com/mergedao/AIMWDebugger/releases)
+[![Downloads](https://img.shields.io/github/downloads/mergedao/AIMWDebugger/total?color=22d3ee&label=downloads)](https://github.com/mergedao/AIMWDebugger/releases)
 [![MCP](https://img.shields.io/badge/MCP-22%20tools%20%C2%B7%203%20prompts%20%C2%B7%206%20resources-7c5cff)](#-mcp-at-a-glance)
 [![Signed by](https://img.shields.io/badge/signed%20by-Merge-8b5cf6)](#-verify-the-signature)
 [![License](https://img.shields.io/badge/license-proprietary-64748b)](LICENSE)
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-<img src="assets/banner.png" alt="AIDebugger — AI-native debugging for real mobile WebViews" width="100%" />
+<img src="assets/banner.png" alt="AIMWDebugger — AI Mobile Web Debugger for real mobile WebViews" width="100%" />
 
 </div>
 
 ---
 
-## ✨ Why AIDebugger?
+## ✨ Why AIMWDebugger?
 
 Mobile H5 bugs live in the last place your AI coding agent can reach: the **actual
-WebView on the actual phone**. AIDebugger fixes that.
+WebView on the actual phone**. AIMWDebugger fixes that.
 
 - 🧠 **Built for agents.** A complete MCP server is embedded in the desktop app —
   22 tools, 3 guided prompts, and 6 resources (plus a request-detail template).
@@ -53,8 +53,8 @@ WebView on the actual phone**. AIDebugger fixes that.
 ## 📸 Screenshots
 
 <p align="center">
-  <img src="assets/screenshots/home-dark.png" width="49%" alt="AIDebugger home (dark): compact centered MCP dashboard with device status" />
-  <img src="assets/screenshots/home-light.png" width="49%" alt="AIDebugger home in the light theme" />
+  <img src="assets/screenshots/home-dark.png" width="49%" alt="AIMWDebugger home (dark): compact centered MCP dashboard with device status" />
+  <img src="assets/screenshots/home-light.png" width="49%" alt="AIMWDebugger home in the light theme" />
 </p>
 <p align="center">
   <img src="assets/screenshots/appearance-dark.png" width="24%" alt="Theme and language panel" />
@@ -69,15 +69,15 @@ WebView on the actual phone**. AIDebugger fixes that.
 
 ## 🚀 Quick start
 
-1. **Download** `AIDebugger-1.0.0-arm64.dmg` from
-   [**Releases**](https://github.com/mergedao/AIDebugger/releases/latest).
-2. **Install** — open the DMG and drag **AIDebugger** into **Applications**.
+1. **Download** `AIMWDebugger-1.0.0-arm64.dmg` from
+   [**Releases**](https://github.com/mergedao/AIMWDebugger/releases/latest).
+2. **Install** — open the DMG and drag **AIMWDebugger** into **Applications**.
 3. **First launch** — right-click → **Open** (the build is signed by *Merge* but not
    notarized), or run:
 
    ```bash
-   xattr -cr /Applications/AIDebugger.app
-   open /Applications/AIDebugger.app
+   xattr -cr /Applications/AIMWDebugger.app
+   open /Applications/AIMWDebugger.app
    ```
 
 4. **Connect a phone** — enable USB debugging (Android) or Web Inspector (iOS), open
@@ -98,7 +98,7 @@ WebView on the actual phone**. AIDebugger fixes that.
 **Claude Code**
 
 ```bash
-claude mcp add --transport http aidebugger http://127.0.0.1:47920/mcp
+claude mcp add --transport http aimwdebugger http://127.0.0.1:47920/mcp
 ```
 
 **Cursor** — `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
@@ -106,7 +106,7 @@ claude mcp add --transport http aidebugger http://127.0.0.1:47920/mcp
 ```json
 {
   "mcpServers": {
-    "aidebugger": {
+    "aimwdebugger": {
       "url": "http://127.0.0.1:47920/mcp"
     }
   }
@@ -116,7 +116,7 @@ claude mcp add --transport http aidebugger http://127.0.0.1:47920/mcp
 **Codex** — `~/.codex/config.toml`:
 
 ```toml
-[mcp_servers.aidebugger]
+[mcp_servers.aimwdebugger]
 url = "http://127.0.0.1:47920/mcp"
 ```
 
@@ -127,10 +127,10 @@ url = "http://127.0.0.1:47920/mcp"
 ```json
 {
   "mcpServers": {
-    "aidebugger": {
+    "aimwdebugger": {
       "command": "node",
       "args": [
-        "/Applications/AIDebugger.app/Contents/Resources/mcp-stdio-bridge.mjs",
+        "/Applications/AIMWDebugger.app/Contents/Resources/mcp-stdio-bridge.mjs",
         "http://127.0.0.1:47920/mcp"
       ]
     }
@@ -204,7 +204,7 @@ Full parameter reference, prompts, resources, and examples → **[docs/MCP.md](d
 AI Agent (MCP client)
       │  Streamable HTTP · SSE · stdio bridge
       ▼
-AIDebugger desktop app
+AIMWDebugger desktop app
   ├─ Embedded MCP server  (127.0.0.1:47920, zero dependencies)
   └─ Device adaptor ── USB / local network ──► iOS · Android · Safari · Chrome
 ```
@@ -237,15 +237,15 @@ Read more → **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**
 Every release is signed with the **Merge** identity (`CN=Merge, O=Merge`):
 
 ```bash
-codesign -dv /Applications/AIDebugger.app 2>&1 | grep -E 'Identifier|Authority'
-# Identifier=dev.merge.aidebugger
+codesign -dv /Applications/AIMWDebugger.app 2>&1 | grep -E 'Identifier|Authority'
+# Identifier=dev.merge.aimwdebugger
 # Authority=Merge
 
-codesign --verify --deep --strict /Applications/AIDebugger.app && echo "signature OK"
-shasum -a 256 ~/Downloads/AIDebugger-1.0.0-arm64.dmg   # compare with SHA256SUMS.txt
+codesign --verify --deep --strict /Applications/AIMWDebugger.app && echo "signature OK"
+shasum -a 256 ~/Downloads/AIMWDebugger-1.0.0-arm64.dmg   # compare with SHA256SUMS.txt
 ```
 
-AIDebugger is **proprietary, closed-source** software; this repository hosts docs
+AIMWDebugger is **proprietary, closed-source** software; this repository hosts docs
 and release binaries only. See [LICENSE](LICENSE) and [SECURITY.md](SECURITY.md).
 
 ---
@@ -254,7 +254,7 @@ and release binaries only. See [LICENSE](LICENSE) and [SECURITY.md](SECURITY.md)
 
 | Symptom | Fix |
 | --- | --- |
-| "App is damaged / cannot be opened" | Right-click → Open, or `xattr -cr /Applications/AIDebugger.app` |
+| "App is damaged / cannot be opened" | Right-click → Open, or `xattr -cr /Applications/AIMWDebugger.app` |
 | No debuggable apps on Android | Check `adb devices`, accept the RSA prompt, bring the WebView to foreground |
 | iPhone not listed | Trust the Mac, enable Web Inspector, restart the app |
 | Port 47920 in use | Change the port in **Settings & MCP** (bottom-left dock, or `⌘,`) |
@@ -280,7 +280,7 @@ More → **[docs/FAQ.md](docs/FAQ.md)**
 
 Copyright © 2026 **Merge**. All rights reserved.
 
-AIDebugger is proprietary software distributed as binary releases. No source code is
+AIMWDebugger is proprietary software distributed as binary releases. No source code is
 provided. See [LICENSE](LICENSE) for the full terms.
 
 <div align="center">

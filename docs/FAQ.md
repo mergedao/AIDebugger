@@ -2,21 +2,21 @@
 
 ## Installation
 
-### macOS says AIDebugger is damaged or cannot be opened
+### macOS says AIMWDebugger is damaged or cannot be opened
 
-AIDebugger is signed with the **Merge** identity but not notarized by Apple, so
+AIMWDebugger is signed with the **Merge** identity but not notarized by Apple, so
 Gatekeeper blocks the first launch. Either right-click the app → **Open** → **Open**,
 or run:
 
 ```bash
-xattr -cr /Applications/AIDebugger.app
+xattr -cr /Applications/AIMWDebugger.app
 ```
 
 Confirm the signature:
 
 ```bash
-codesign -dv /Applications/AIDebugger.app 2>&1 | grep -E 'Identifier|Authority'
-# Identifier=dev.merge.aidebugger
+codesign -dv /Applications/AIMWDebugger.app 2>&1 | grep -E 'Identifier|Authority'
+# Identifier=dev.merge.aimwdebugger
 # Authority=Merge
 ```
 
@@ -45,7 +45,7 @@ macOS 12.0 Monterey and later (Apple Silicon).
 2. Enable **Settings → Safari → Advanced → Web Inspector**.
 3. For in-app WebViews, enable Web Inspector for the app (Settings → Safari → Advanced),
    then restart the app.
-4. Re-plug the cable and reopen AIDebugger.
+4. Re-plug the cable and reopen AIMWDebugger.
 
 ### The page opens but screenshot is blank
 
@@ -75,7 +75,7 @@ using the port: `lsof -nP -iTCP:47920 -sTCP:LISTEN`.
 - Make sure it uses the **Streamable HTTP** URL `http://127.0.0.1:47920/mcp`.
 - Some older clients only support SSE — use `http://127.0.0.1:47920/sse` instead.
 - stdio-only clients should launch the bridge:
-  `node /Applications/AIDebugger.app/Contents/Resources/mcp-stdio-bridge.mjs`.
+  `node /Applications/AIMWDebugger.app/Contents/Resources/mcp-stdio-bridge.mjs`.
 - Restart the client after editing its MCP config.
 
 ### A tool reports "No debuggable mobile device/WebView target found"
@@ -91,7 +91,7 @@ locked). Bring the page to foreground, unlock the device, then retry or call
 
 ## Privacy & security
 
-### Does AIDebugger send any data to the cloud?
+### Does AIMWDebugger send any data to the cloud?
 
 No. Device discovery, DevTools, the MCP server, and capture buffers all run locally.
 The MCP server binds to `127.0.0.1` and has no telemetry.
@@ -103,10 +103,10 @@ network. Stop the service in Settings when not in use. See [SECURITY.md](../SECU
 
 ### Where are logs and settings stored?
 
-`~/Library/Application Support/AIDebugger/` (`config.json` holds settings such as the
+`~/Library/Application Support/AIMWDebugger/` (`config.json` holds settings such as the
 MCP port and theme).
 
 ## Still stuck?
 
-Open an issue with your macOS version, AIDebugger version, device model/OS, the agent
+Open an issue with your macOS version, AIMWDebugger version, device model/OS, the agent
 you use, and the exact tool call + error message.

@@ -1,31 +1,31 @@
 <div align="center">
 
-<img src="assets/icon-1024.png" width="128" height="128" alt="AIDebugger 图标" />
+<img src="assets/icon-1024.png" width="128" height="128" alt="AIMWDebugger 图标" />
 
-# AIDebugger
+# AIMWDebugger
 
-**让 AI Agent 拥有看见并操作真实移动端 WebView 的眼睛和双手。**
+**AI Mobile Web Debugger（AI 移动端 Web 调试器）。让 AI Agent 拥有看见并操作真实移动端 WebView 的眼睛和双手。**
 
 面向 iOS / Android / H5 的 AI 原生调试工作台，内置完整的 Model Context Protocol 服务。
 
 [![Platform](https://img.shields.io/badge/platform-macOS%2012%2B%20%C2%B7%20Apple%20Silicon-0b0c1f?logo=apple&logoColor=white)](#-环境要求)
-[![Release](https://img.shields.io/github/v/release/mergedao/AIDebugger?color=7c5cff&label=release)](https://github.com/mergedao/AIDebugger/releases)
-[![Downloads](https://img.shields.io/github/downloads/mergedao/AIDebugger/total?color=22d3ee&label=downloads)](https://github.com/mergedao/AIDebugger/releases)
+[![Release](https://img.shields.io/github/v/release/mergedao/AIMWDebugger?color=7c5cff&label=release)](https://github.com/mergedao/AIMWDebugger/releases)
+[![Downloads](https://img.shields.io/github/downloads/mergedao/AIMWDebugger/total?color=22d3ee&label=downloads)](https://github.com/mergedao/AIMWDebugger/releases)
 [![MCP](https://img.shields.io/badge/MCP-22%20tools%20%C2%B7%203%20prompts%20%C2%B7%206%20resources-7c5cff)](#-mcp-速览)
 [![Signed by](https://img.shields.io/badge/signed%20by-Merge-8b5cf6)](#-校验签名)
 [![License](https://img.shields.io/badge/license-proprietary-64748b)](LICENSE)
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md)
 
-<img src="assets/banner.png" alt="AIDebugger — 为真实移动端 WebView 而生的 AI 调试器" width="100%" />
+<img src="assets/banner.png" alt="AIMWDebugger — AI Mobile Web Debugger，为真实移动端 WebView 而生" width="100%" />
 
 </div>
 
 ---
 
-## ✨ 为什么选择 AIDebugger？
+## ✨ 为什么选择 AIMWDebugger？
 
-移动端 H5 的 Bug，往往藏在 AI 编程助手最难触达的地方——**真机上的那个 WebView**。AIDebugger 正是为此而生。
+移动端 H5 的 Bug，往往藏在 AI 编程助手最难触达的地方——**真机上的那个 WebView**。AIMWDebugger 正是为此而生。
 
 - 🧠 **为 Agent 而生。** 桌面端内置完整 MCP 服务：**22 个工具、3 个引导式 Prompt、6 个 Resource**（外加请求详情模板）。无需插件、无需云端、无需胶水脚本。
 - 👁 **真实感知。** 实时截图、带索引的可交互元素快照（`e1`、`e2`……）、DOM 文本/HTML、控制台日志、JS 异常堆栈，以及**带响应体的网络抓包**。
@@ -40,8 +40,8 @@
 ## 📸 界面截图
 
 <p align="center">
-  <img src="assets/screenshots/home-zh-dark.png" width="49%" alt="AIDebugger 首页（深色）：紧凑居中的 MCP 面板与设备状态" />
-  <img src="assets/screenshots/home-light.png" width="49%" alt="AIDebugger 首页（浅色主题）" />
+  <img src="assets/screenshots/home-zh-dark.png" width="49%" alt="AIMWDebugger 首页（深色）：紧凑居中的 MCP 面板与设备状态" />
+  <img src="assets/screenshots/home-light.png" width="49%" alt="AIMWDebugger 首页（浅色主题）" />
 </p>
 <p align="center">
   <img src="assets/screenshots/appearance-dark.png" width="24%" alt="主题与语言面板" />
@@ -56,13 +56,13 @@
 
 ## 🚀 快速开始
 
-1. **下载**：前往 [**Releases**](https://github.com/mergedao/AIDebugger/releases/latest) 获取 `AIDebugger-1.0.0-arm64.dmg`。
-2. **安装**：打开 DMG，将 **AIDebugger** 拖入 **应用程序**。
+1. **下载**：前往 [**Releases**](https://github.com/mergedao/AIMWDebugger/releases/latest) 获取 `AIMWDebugger-1.0.0-arm64.dmg`。
+2. **安装**：打开 DMG，将 **AIMWDebugger** 拖入 **应用程序**。
 3. **首次启动**：右键 → **打开**（应用由 *Merge* 签名但未经 Apple 公证），或在终端执行：
 
    ```bash
-   xattr -cr /Applications/AIDebugger.app
-   open /Applications/AIDebugger.app
+   xattr -cr /Applications/AIMWDebugger.app
+   open /Applications/AIMWDebugger.app
    ```
 
 4. **连接手机**：Android 开启「USB 调试」，iOS 开启「Web 检查器」，打开你的 H5 页面，在左侧栏选中它。
@@ -81,7 +81,7 @@
 **Claude Code**
 
 ```bash
-claude mcp add --transport http aidebugger http://127.0.0.1:47920/mcp
+claude mcp add --transport http aimwdebugger http://127.0.0.1:47920/mcp
 ```
 
 **Cursor** — `~/.cursor/mcp.json`（或项目内 `.cursor/mcp.json`）：
@@ -89,7 +89,7 @@ claude mcp add --transport http aidebugger http://127.0.0.1:47920/mcp
 ```json
 {
   "mcpServers": {
-    "aidebugger": {
+    "aimwdebugger": {
       "url": "http://127.0.0.1:47920/mcp"
     }
   }
@@ -99,7 +99,7 @@ claude mcp add --transport http aidebugger http://127.0.0.1:47920/mcp
 **Codex** — `~/.codex/config.toml`：
 
 ```toml
-[mcp_servers.aidebugger]
+[mcp_servers.aimwdebugger]
 url = "http://127.0.0.1:47920/mcp"
 ```
 
@@ -110,10 +110,10 @@ url = "http://127.0.0.1:47920/mcp"
 ```json
 {
   "mcpServers": {
-    "aidebugger": {
+    "aimwdebugger": {
       "command": "node",
       "args": [
-        "/Applications/AIDebugger.app/Contents/Resources/mcp-stdio-bridge.mjs",
+        "/Applications/AIMWDebugger.app/Contents/Resources/mcp-stdio-bridge.mjs",
         "http://127.0.0.1:47920/mcp"
       ]
     }
@@ -182,7 +182,7 @@ Agent 会自动执行 `list_devices` → `select_target` → `screenshot` → `s
 AI Agent（MCP 客户端）
       │  Streamable HTTP · SSE · stdio 桥接
       ▼
-AIDebugger 桌面应用
+AIMWDebugger 桌面应用
   ├─ 内置 MCP 服务（127.0.0.1:47920，零依赖）
   └─ 设备适配层 ── USB / 局域网 ──► iOS · Android · Safari · Chrome
 ```
@@ -212,15 +212,15 @@ AIDebugger 桌面应用
 所有发布包均由 **Merge** 身份签名（`CN=Merge, O=Merge`）：
 
 ```bash
-codesign -dv /Applications/AIDebugger.app 2>&1 | grep -E 'Identifier|Authority'
-# Identifier=dev.merge.aidebugger
+codesign -dv /Applications/AIMWDebugger.app 2>&1 | grep -E 'Identifier|Authority'
+# Identifier=dev.merge.aimwdebugger
 # Authority=Merge
 
-codesign --verify --deep --strict /Applications/AIDebugger.app && echo "signature OK"
-shasum -a 256 ~/Downloads/AIDebugger-1.0.0-arm64.dmg   # 与 SHA256SUMS.txt 对比
+codesign --verify --deep --strict /Applications/AIMWDebugger.app && echo "signature OK"
+shasum -a 256 ~/Downloads/AIMWDebugger-1.0.0-arm64.dmg   # 与 SHA256SUMS.txt 对比
 ```
 
-AIDebugger 是**闭源商业软件**，本仓库仅托管文档与发布二进制。详见 [LICENSE](LICENSE) 与 [SECURITY.md](SECURITY.md)。
+AIMWDebugger 是**闭源商业软件**，本仓库仅托管文档与发布二进制。详见 [LICENSE](LICENSE) 与 [SECURITY.md](SECURITY.md)。
 
 ---
 
@@ -228,7 +228,7 @@ AIDebugger 是**闭源商业软件**，本仓库仅托管文档与发布二进�
 
 | 现象 | 解决方法 |
 | --- | --- |
-| 提示「应用已损坏 / 无法打开」 | 右键 → 打开，或执行 `xattr -cr /Applications/AIDebugger.app` |
+| 提示「应用已损坏 / 无法打开」 | 右键 → 打开，或执行 `xattr -cr /Applications/AIMWDebugger.app` |
 | Android 没有可调试应用 | 检查 `adb devices`、确认已同意 RSA 授权、将 WebView 切到前台 |
 | iPhone 未出现 | 信任此电脑、开启 Web 检查器、重启目标应用 |
 | 端口 47920 被占用 | 在 **设置与 MCP**（左下角停靠栏，或 `⌘,`）中修改端口 |
@@ -254,7 +254,7 @@ AIDebugger 是**闭源商业软件**，本仓库仅托管文档与发布二进�
 
 Copyright © 2026 **Merge**. All rights reserved.
 
-AIDebugger 为闭源软件，仅以二进制形式发布，不提供源代码。完整条款见 [LICENSE](LICENSE)。
+AIMWDebugger 为闭源软件，仅以二进制形式发布，不提供源代码。完整条款见 [LICENSE](LICENSE)。
 
 <div align="center">
   <sub>由 <b>Merge</b> 用 💜 打造 —— 让你的 Agent 看见真实的移动 Web。</sub>

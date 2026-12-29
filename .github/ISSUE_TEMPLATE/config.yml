@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: 📖 Documentation
-    url: https://github.com/mergedao/AIDebugger#-documentation
+    url: https://github.com/mergedao/AIMWDebugger#-documentation
     about: Install guide, MCP reference, architecture, and FAQ.
   - name: 💬 Discussions
-    url: https://github.com/mergedao/AIDebugger/discussions
+    url: https://github.com/mergedao/AIMWDebugger/discussions
     about: Ask questions, share agent recipes and showcases.
   - name: 🔐 Security vulnerability
-    url: https://github.com/mergedao/AIDebugger/security/advisories/new
+    url: https://github.com/mergedao/AIMWDebugger/security/advisories/new
     about: Please report security issues privately.
