@@ -302,7 +302,7 @@ AIMWDebugger は無料・ローカルファーストで、個人の時間で開�
   </tr>
 </table>
 
-- ☕ **Buy Me a Coffee:** [buymeacoffee.com/merge](https://buymeacoffee.com/merge)
+- ☕ **Buy Me a Coffee:** [コーヒーを奢る →](https://buymeacoffee.com/merge)
 - 💎 **暗号資産（EVM）:** `0x77e9a18347f493abbc730f026ac4ea4dc4e7a04b`
 
 ---

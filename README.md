@@ -328,7 +328,7 @@ AIMWDebugger is free, local-first, and built in my spare time. If it saves you t
   </tr>
 </table>
 
-- ☕ **Buy Me a Coffee:** [buymeacoffee.com/merge](https://buymeacoffee.com/merge)
+- ☕ **Buy Me a Coffee:** [Buy me a coffee →](https://buymeacoffee.com/merge)
 - 💎 **Crypto (EVM):** `0x77e9a18347f493abbc730f026ac4ea4dc4e7a04b`
 
 ---

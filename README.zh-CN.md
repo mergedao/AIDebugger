@@ -302,7 +302,7 @@ AIMWDebugger 免费、本地优先，利用业余时间维护。如果它帮你�
   </tr>
 </table>
 
-- ☕ **Buy Me a Coffee：** [buymeacoffee.com/merge](https://buymeacoffee.com/merge)
+- ☕ **Buy Me a Coffee：** [请我喝杯咖啡 →](https://buymeacoffee.com/merge)
 - 💎 **加密货币（EVM）：** `0x77e9a18347f493abbc730f026ac4ea4dc4e7a04b`
 
 ---
