@@ -17,6 +17,9 @@ First public release. 🎉
   Safari / Chrome network targets.
 - Full Chrome DevTools Protocol experience for mobile targets: Elements, Console,
   Network, Sources, Application, React DevTools, and more.
+- Bundled the latest `chrome-devtools-frontend` build (v1.0.1780921) with native
+  embedding support, bringing the modern DevTools architecture and fixing
+  Performance / Recorder compatibility with the Electron 41 (Chromium 146) backend.
 - Live device screenshots, interactive DOM snapshots, and human-like touch, mouse,
   and keyboard input.
 - New AIDebugger visual identity: custom app icon (PNG / ICNS / ICO / SVG) and the

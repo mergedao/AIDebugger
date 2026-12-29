@@ -38,8 +38,9 @@ WebView on the actual phone**. AIDebugger fixes that.
 - 👆 **Real interaction.** Touch taps, typing that works with React/Vue controlled
   inputs, key presses, swipes, long-press, navigation, and smart waits — dispatched
   through Chrome DevTools Protocol to the real device.
-- 🧰 **A serious human workbench too.** A full DevTools-powered UI for Elements,
-  Console, Network, Sources, Application, React DevTools, and more.
+- 🧰 **A serious human workbench too.** A full DevTools-powered UI — on the latest
+  Chrome DevTools frontend — for Elements, Console, Network, Sources, Application,
+  React DevTools, and more.
 - 📱 **iOS + Android + H5.** Native discovery over usbmuxd and ADB, plus desktop
   Safari WebDriver and Chrome remote targets.
 - 🎨 **Designed to feel native.** Cyan theme (light / dark / follow system),
