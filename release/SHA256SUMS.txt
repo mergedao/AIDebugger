@@ -1,2 +1,2 @@
-cfbdfe5cbaff76426c798a1528dc1811e314dc4b5b3510682a56500c5670ebe6  AIMWDebugger-1.0.0-arm64.dmg
+10dd7c7759fb6e5c83f84eaf0bfc81f3781d6302d64399667345cae51b833be6  AIMWDebugger-1.0.0-arm64.dmg
 2bb00715e6c2c1e33754c4a4a46acd7bd5c0ccadfaf4ae5899c53d4f996fe453  AIMWDebugger-demo.mp4
