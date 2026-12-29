@@ -9,6 +9,7 @@
 面向 iOS / Android / H5 的 AI 原生调试工作台，内置完整的 Model Context Protocol 服务。
 
 [![Platform](https://img.shields.io/badge/platform-macOS%2012%2B%20%C2%B7%20Apple%20Silicon-0b0c1f?logo=apple&logoColor=white)](#-环境要求)
+[![Website](https://img.shields.io/badge/website-AIMWDebugger-22d3ee)](https://mergedao.github.io/AIMWDebugger/)
 [![Release](https://img.shields.io/github/v/release/mergedao/AIMWDebugger?color=12b8d4&label=release)](https://github.com/mergedao/AIMWDebugger/releases)
 [![Downloads](https://img.shields.io/github/downloads/mergedao/AIMWDebugger/total?color=0ea5b7&label=downloads)](https://github.com/mergedao/AIMWDebugger/releases)
 [![MCP](https://img.shields.io/badge/MCP-34%20tools%20%C2%B7%203%20prompts%20%C2%B7%207%20resources-12b8d4)](#-mcp-速览)

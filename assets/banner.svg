@@ -49,11 +49,11 @@
   <!-- pills -->
   <g font-family="'SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#e9d5ff">
     <rect x="448" y="432" width="170" height="46" rx="23" fill="url(#bPill)" stroke="#7c5cff" stroke-opacity="0.5"/>
-    <text x="533" y="462" text-anchor="middle">22 MCP Tools</text>
+    <text x="533" y="462" text-anchor="middle">34 MCP Tools</text>
     <rect x="632" y="432" width="160" height="46" rx="23" fill="url(#bPill)" stroke="#7c5cff" stroke-opacity="0.5"/>
     <text x="712" y="462" text-anchor="middle">3 Prompts</text>
     <rect x="806" y="432" width="168" height="46" rx="23" fill="url(#bPill)" stroke="#22d3ee" stroke-opacity="0.45"/>
-    <text x="890" y="462" text-anchor="middle" fill="#cffafe">6 Resources</text>
+    <text x="890" y="462" text-anchor="middle" fill="#cffafe">7 Resources</text>
     <rect x="988" y="432" width="236" height="46" rx="23" fill="url(#bPill)" stroke="#22d3ee" stroke-opacity="0.45"/>
     <text x="1106" y="462" text-anchor="middle" fill="#cffafe">Streamable HTTP · SSE</text>
   </g>
